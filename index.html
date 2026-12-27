@@ -1,123 +1,175 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c65"><title>La grande aventure en famille</title>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La grande aventure en famille</title>
 <style>
-:root{--navy:#123c65;--teal:#00a88f;--cream:#fffaf0;--ink:#172b3a;--muted:#607384;--line:#dce6eb;--red:#e45c65;--gold:#ffbd45}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(145deg,#eaf8f5,#f7f3ff 55%,#fff8e9);color:var(--ink);min-height:100vh}
-header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:auto}
-.brand{font-weight:900;color:var(--navy);font-size:1.05rem}.pill{border-radius:999px;background:#e1f6f1;color:#087866;padding:7px 12px;font-size:.8rem;font-weight:800}
-main{max-width:1000px;margin:12px auto 50px;padding:0 18px}.hero{text-align:center;padding:24px 12px 20px}.hero .emoji{font-size:4rem}.hero h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.02;color:var(--navy);margin:10px 0}.hero p{color:var(--muted);font-size:1.05rem}
-.panel{background:#ffffffeb;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 40px #183d5b12;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.choice{border:1px solid var(--line);border-radius:18px;padding:18px;background:white;text-align:left;cursor:pointer;transition:.15s;color:var(--ink)}.choice:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 8px 20px #00a88f18}.choice strong{display:block;font-size:1.12rem;margin:5px 0}.choice span{color:var(--muted);font-size:.92rem}
-button,input,select{font:inherit}button{border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;background:var(--teal);color:white}button.secondary{background:#eaf1f5;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.field{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fff;margin:7px 0 14px}.small{font-size:.88rem;color:var(--muted)}.hidden{display:none!important}.center{text-align:center}.code{font-size:clamp(2.4rem,9vw,4.2rem);font-weight:950;letter-spacing:.13em;color:var(--navy);background:#eff8ff;border-radius:18px;padding:12px 20px;display:inline-block}
-.progress{height:9px;background:#e8eef1;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--teal);width:0;transition:.2s}
-.answer{width:100%;text-align:left;background:#f4f8fa;color:var(--ink);border:2px solid transparent;margin:6px 0;padding:16px;border-radius:15px;font-weight:750}.answer.selected{border-color:var(--teal);background:#e8faf6}.answer.correct{border-color:#24a36b;background:#e8f8ef}.answer.wrong{border-color:var(--red);background:#fff0f0}
-.feedback{border-radius:16px;background:#f0f7f5;padding:16px;margin-top:14px;line-height:1.5}.tag{display:inline-block;background:#fff2d6;color:#815500;padding:6px 10px;border-radius:99px;font-size:.8rem;font-weight:800}
-.players{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.player{background:#edf5fa;padding:8px 12px;border-radius:99px;font-weight:700}.notice{padding:12px 14px;background:#fff5df;border-radius:12px;color:#76510c;font-size:.9rem}.footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
-@media(max-width:600px){header{padding:14px}.hero{padding-top:10px}.panel{border-radius:19px}.row.stack-mobile{display:block}.row.stack-mobile button{width:100%;margin:4px 0}}
-</style>
-</head>
-<body>
-<header><div class="brand">🌈 LA GRANDE AVENTURE EN FAMILLE</div><div class="pill">Gratuit · En français</div></header>
-<main>
-<section id="home">
- <div class="hero"><div class="emoji">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p>Un quiz joyeux pour les petits, les grands et les parents.</p></div>
- <div class="panel"><h2>Comment voulez-vous jouer ?</h2><div class="grid">
-  <button class="choice" id="create"><div style="font-size:2rem">👑</div><strong>Créer une partie</strong><span>Tu deviens maître du jeu et partages le code avec la famille.</span></button>
-  <button class="choice" id="join"><div style="font-size:2rem">🎮</div><strong>Rejoindre une partie</strong><span>Entre le code communiqué par le maître du jeu.</span></button>
-  <button class="choice" id="solo"><div style="font-size:2rem">👨‍👩‍👧‍👦</div><strong>Jouer sur un seul écran</strong><span>Mode famille, sans connexion ni code.</span></button>
- </div></div>
- <div class="panel"><h3>Pour les plus petits 🧸</h3><p>Les questions peuvent être lues à voix haute. Les enfants peuvent répondre en montrant l'écran, en parlant ou en imitant. Pas d'élimination : on joue pour apprendre ensemble !</p></div>
-</section>
-<section id="setup" class="panel hidden">
- <button class="secondary" id="backHome">← Accueil</button><h2 id="setupTitle">Créer une partie</h2>
- <label for="nickname">Ton prénom ou surnom</label><input id="nickname" class="field" maxlength="18" placeholder="Ex. : Mamie, Léo, Papa">
- <div id="roomField" class="hidden"><label for="roomCode">Code de la partie</label><input id="roomCode" class="field" maxlength="6" placeholder="Ex. : 482913" inputmode="numeric"></div>
- <label for="level">Questions</label><select id="level" class="field"><option value="all">Tous les âges (mélangés)</option><option value="little">3–5 ans</option><option value="kids">6–10 ans</option><option value="big">11 ans et plus</option></select>
- <button id="continue" style="width:100%">Continuer</button><p class="small" id="setupHint"></p>
-</section>
-<section id="lobby" class="panel hidden center">
- <span class="tag">SALLE DE JEU</span><h2 id="lobbyTitle">La famille arrive…</h2><div class="code" id="displayCode">------</div><p class="small">Communique ce code aux autres joueurs.</p><div class="players" id="players"></div><p id="connectionStatus" class="small">Connexion…</p><button id="hostStart">Lancer le quiz</button><button id="leave" class="secondary">Quitter</button>
-</section>
-<section id="game" class="panel hidden">
- <div class="row"><span class="tag" id="category">Les tout-petits</span><span class="small center" id="questionCount">Question 1/10</span></div>
- <div class="progress" style="margin:15px 0"><i id="bar"></i></div>
- <div class="center"><div id="qEmoji" style="font-size:3.3rem">🦁</div><h2 id="question" style="font-size:clamp(1.35rem,4vw,2rem)">Question</h2><p class="small" id="age"></p></div>
- <div id="answers"></div><div id="feedback" class="feedback hidden"></div>
- <div class="row" style="margin-top:16px"><button id="submitAnswer" class="hidden">Valider ma réponse</button><button id="revealAnswer" class="hidden secondary">Afficher la réponse</button><button id="nextQuestion" class="hidden">Question suivante →</button><span class="small" id="answerStatus"></span></div>
- <div id="hostScores" class="hidden"><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>🏆 Classement</h3><div id="scoreList"></div></div>
-</section>
-<section id="result" class="panel hidden center"><div style="font-size:4rem">🏆🎊</div><h2>Bravo à toute la famille !</h2><p id="finalScore"></p><div id="finalRanking"></div><button id="playAgain">Rejouer</button><button class="secondary" id="homeAgain">Accueil</button></section>
-<div class="footer">Un jeu familial non officiel, inspiré des quiz en direct. Les références bibliques sont indiquées avec les questions.</div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+:root{--navy:#123c65;--teal:#008772;--ink:#172b3a;--line:#dce6eb}
+*{box-sizing:border-box}body{margin:0;font:500 17px system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf8f5,#f7f3ff 55%,#fff8e9) fixed;text-align:center}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;max-width:1000px;margin:auto;padding:16px;color:var(--navy);font-weight:900}header span{background:#e1f6f1;color:#087866;border-radius:99px;padding:4px 12px;font-size:.8rem}
+main{max-width:800px;margin:auto;padding:0 16px 30px}h1{color:var(--navy);font-size:clamp(1.8rem,6vw,3rem);line-height:1.1}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;margin:16px 0;box-shadow:0 14px 40px #183d5b12}
+button,input,select{font:inherit;font-weight:800;padding:13px 16px;margin:5px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+button{cursor:pointer;background:#eaf1f5}button:disabled{opacity:.45}.go{background:var(--teal);color:#fff}
+.ans{display:block;width:100%;margin:10px 0;background:#f4f8fa;border:3px solid var(--line);color:var(--ink);font-size:1.2rem}
+.baby{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.baby .ans{min-height:140px;font-size:1rem}.baby b{display:block;font-size:3.5rem}
+.picked{opacity:1!important;border-color:var(--teal);background:#e8faf6}
+.fall{position:fixed;top:-40px;font-size:28px;animation:f 3s linear forwards;pointer-events:none}@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.fall{display:none}}
+</style></head><body><header>🌈 LA GRANDE AVENTURE EN FAMILLE <span>Gratuit · En français</span></header><main id="app"></main>
+<footer style="font-size:.8rem;padding:16px">Un jeu familial non officiel, inspiré des quiz en direct. Les références sont indiquées avec les réponses.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-/* CONFIGURATION : renseigner l'URL et la clé anon de votre projet Supabase. */
-const SUPABASE_URL = "https://monmgktqmscadiucmyey.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_dZdX_5lj7zO4aeodMGn0Ww_CvrirFnc";
-const ready = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VOTRE_") && !SUPABASE_ANON_KEY.includes("VOTRE_");
-const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+// ⚙️ COLLEZ ICI LES DEUX VALEURS DE VOTRE V1
+const SUPABASE_URL='https://monmgktqmscadiucmyey.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_dZdX_5lj7zO4aeodMGn0Ww_CvrirFnc'; // clé publique « anon » uniquement, jamais « service_role »
 
-const QUESTIONS = [
-{cat:"Les tout-petits",age:"3–5 ans",emoji:"🦁",q:"Quels animaux se trouvaient dans la fosse où Daniel a été jeté ?",c:["Des lions 🦁","Des poissons 🐠","Des poules 🐔"],a:0,why:"Daniel a été jeté dans une fosse aux lions. Dieu a envoyé son ange pour fermer leur gueule.",ref:"Daniel 6:1-24"},
-{cat:"Les tout-petits",age:"3–5 ans",emoji:"🐢",q:"Quel petit animal peux-tu reconnaître ?",c:["Une tortue 🐢","Un éléphant 🐘","Un cheval 🐴"],a:0,why:"La tortue est un animal que l'on peut apprendre à reconnaître dans un jeu d'observation.",ref:"Jeu d'observation – à confirmer dans la publication"},
-{cat:"Les tout-petits",age:"3–5 ans",emoji:"🐸",q:"Quel animal saute et fait « coâ coâ » ?",c:["Un lion 🦁","Une grenouille 🐸","Une girafe 🦒"],a:1,why:"La grenouille saute et coasse ! Fais comme elle : saute doucement sur place.",ref:"Question d'observation"},
-{cat:"Les tout-petits",age:"3–5 ans",emoji:"🛶",q:"Comment s'appelait le grand bateau construit par Noé ?",c:["Une voiture 🚗","Une arche 🛶","Un château 🏰"],a:1,why:"Noé a construit une arche pour protéger sa famille et les animaux pendant le déluge.",ref:"Genèse 6–9"},
-{cat:"Les tout-petits",age:"3–5 ans",emoji:"🎵",q:"Que peut-on faire ensemble pour louer Dieu ?",c:["Chanter 🎵","Se disputer 😢","Casser des jouets"],a:0,why:"On peut chanter ensemble et exprimer sa joie.",ref:"Psaume 147:1"},
-{cat:"Les enfants",age:"6–10 ans",emoji:"🐟",q:"Qu'a multiplié Jésus pour nourrir une grande foule ?",c:["Du pain et des poissons","Des pommes et des poires","Du riz et du lait"],a:0,why:"Jésus a utilisé cinq pains et deux petits poissons pour nourrir une foule.",ref:"Jean 6:5-13"},
-{cat:"Les enfants",age:"6–10 ans",emoji:"🙏",q:"Que fit l'homme guéri par Jésus, contrairement aux neuf autres ?",c:["Il partit en courant","Il revint remercier Jésus","Il se cacha"],a:1,why:"Un des dix hommes guéris est revenu glorifier Dieu et remercier Jésus.",ref:"Luc 17:11-19"},
-{cat:"Les enfants",age:"6–10 ans",emoji:"❤️",q:"Que regarde Jéhovah lorsqu'il observe une personne ?",c:["Ses vêtements","Sa taille","Son cœur"],a:2,why:"Le récit de David rappelle que Dieu ne juge pas les personnes sur leur apparence extérieure.",ref:"1 Samuel 16:1-13"},
-{cat:"Les enfants",age:"6–10 ans",emoji:"🤝",q:"Quelle qualité Rébecca a-t-elle manifestée envers les visiteurs ?",c:["L'hospitalité","La jalousie","La paresse"],a:0,why:"Rébecca s'est montrée serviable et généreuse en offrant de l'eau au serviteur et à ses chameaux.",ref:"Genèse 24:1-23"},
-{cat:"Les enfants",age:"6–10 ans",emoji:"😇",q:"Quel bon exemple Abraham a-t-il donné ?",c:["Être méchant","Accueillir les visiteurs avec bonté","Refuser d'aider les autres"],a:1,why:"Abraham a accueilli chaleureusement des visiteurs et leur a offert de l'aide.",ref:"Genèse 18:2-5"},
-{cat:"Les grands",age:"11 ans et plus",emoji:"🧠",q:"Quelle leçon peut-on tirer de l'histoire de Caïn et Abel ?",c:["La colère doit nous contrôler","Nous devons maîtriser notre colère","Il ne faut jamais parler"],a:1,why:"Le récit encourage à maîtriser sa colère et à traiter les autres avec bonté.",ref:"Genèse 4:2-12"},
-{cat:"Les grands",age:"11 ans et plus",emoji:"🌍",q:"Dans quel pays vivaient Taonga et Mwelwa, présentés dans un numéro du Coin des familles ?",c:["Au Cameroun","En Zambie","Au Sénégal"],a:1,why:"Taonga et Mwelwa vivaient en Zambie.",ref:"À vérifier dans Le coin des familles, octobre 2012"},
-{cat:"Les grands",age:"11 ans et plus",emoji:"🇨🇲",q:"Quel pays d'Afrique est au cœur de l'article « Petit tour au Cameroun » ?",c:["Le Cameroun","Le Japon","La Suède"],a:0,why:"L'article invite à découvrir le Cameroun.",ref:"Petit tour au Cameroun, janvier 2013"}
-];
-const $=id=>document.getElementById(id);
-let role="",name="",room="",channel=null,players={},answers={},order=[],pos=0,selected=-1,localScore=0,hostState=null,level="all",solo=false,clientId="";
-function show(id){["home","setup","lobby","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
-function filtered(){return QUESTIONS.map((q,i)=>({q,i})).filter(x=>level==="all"||(level==="little"&&x.q.age==="3–5 ans")||(level==="kids"&&x.q.age==="6–10 ans")||(level==="big"&&x.q.age==="11 ans et plus")).map(x=>x.i)}
-function code(){return String(Math.floor(100000+Math.random()*900000))}
-function sayStatus(s){$("connectionStatus").textContent=s}
-function updatePlayers(){const list=Object.values(players);$("players").innerHTML=list.map(p=>`<span class="player">🙂 ${escapeHtml(p.name)}</span>`).join("");}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setup(create){role=create?"host":"player";$("setupTitle").textContent=create?"Créer une partie":"Rejoindre une partie";$("roomField").classList.toggle("hidden",create);$("setupHint").textContent=ready?"La partie en direct utilise une connexion gratuite Supabase.":"Mode démo : configurez Supabase pour activer le multijoueur entre téléphones.";show("setup")}
-async function connect(){
- name=$("nickname").value.trim()||"Joueur";level=$("level").value;solo=false;
- if(role==="player"){room=$("roomCode").value.trim();if(!/^\d{6}$/.test(room)){alert("Entre un code à 6 chiffres.");return}}
- else room=code();
- if(!ready){if(role==="host"){solo=true;startSolo();return}alert("Le multijoueur n'est pas encore configuré. Consulte le fichier LISEZ-MOI.");return}
- players={};answers={};clientId=(Math.random().toString(36).slice(2,9));show("lobby");$("displayCode").textContent=room;$("hostStart").classList.toggle("hidden",role!=="host");$("lobbyTitle").textContent=role==="host"?"Invite les joueurs !":"Tu as rejoint la partie !";sayStatus("Connexion à la salle…");
- channel=db.channel("quiz-"+room,{config:{broadcast:{self:false},presence:{key:name+"-"+Math.random().toString(36).slice(2,7)}}});
- channel.on("broadcast",{event:"join"},({payload})=>{if(role==="host"){players[payload.id]=payload;updatePlayers();send("roster",players);if(hostState)send("state",hostState)}})
- .on("broadcast",{event:"roster"},({payload})=>{players=payload||{};updatePlayers()})
- .on("broadcast",{event:"start"},({payload})=>{if(role==="player"){order=payload.order;pos=0;showQuestion(payload.question)}})
- .on("broadcast",{event:"question"},({payload})=>{if(role==="player"){pos=payload.pos;showQuestion(payload.question)}})
- .on("broadcast",{event:"answer"},({payload})=>{if(role==="host"&&!answers[payload.id]){answers[payload.id]=payload;const pl=Object.values(players).find(p=>p.name===payload.name);if(pl&&payload.choice===QUESTIONS[order[pos]].a)pl.score=(pl.score||0)+1;renderScores();$("answerStatus").textContent=Object.keys(answers).length+" réponse(s) reçue(s)."}})
- .on("broadcast",{event:"reveal"},({payload})=>{if(role==="player")reveal(payload)})
- .on("broadcast",{event:"finish"},({payload})=>{showResults(payload.scores,false)})
- .on("broadcast",{event:"state"},({payload})=>{if(role==="player"&&payload){order=payload.order;pos=payload.pos;if(payload.started)showQuestion(payload.question)}})
- .subscribe(async status=>{if(status==="SUBSCRIBED"){sayStatus("Connecté ✓");if(role==="host"){players["host"]={id:"host",name,score:0};updatePlayers()}else{await send("join",{id:clientId,name,score:0});} }else sayStatus("Connexion : "+status)});
-}
-async function send(event,payload){if(channel)await channel.send({type:"broadcast",event,payload})}
-function startSolo(){order=filtered();pos=0;localScore=0;show("game");$("hostScores").classList.add("hidden");showQuestion(order[pos])}
-function showQuestion(qIndex){
- const q=QUESTIONS[qIndex];selected=-1;$("category").textContent=q.cat;$("questionCount").textContent=`Question ${pos+1}/${order.length}`;$("bar").style.width=((pos+1)/order.length*100)+"%";$("qEmoji").textContent=q.emoji;$("question").textContent=q.q;$("age").textContent=q.age+" · "+(role==="host"||solo?"":"Choisis ta réponse");$("feedback").classList.add("hidden");$("submitAnswer").classList.toggle("hidden",role==="host"&&!solo);$("nextQuestion").classList.add("hidden");$("revealAnswer").classList.toggle("hidden",!(role==="host"&&!solo));$("answerStatus").textContent=role==="host"&&!solo?"Les joueurs répondent sur leurs téléphones.":"";$("answers").innerHTML="";
- q.c.forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=["A. ","B. ","C. "][i]+v;b.onclick=()=>{if(role==="host"&&!solo)return;selected=i;document.querySelectorAll(".answer").forEach((el,j)=>el.classList.toggle("selected",j===i));$("submitAnswer").disabled=false};$("answers").appendChild(b)});
- $("submitAnswer").disabled=true;
- if(role==="host"&&!solo){$("hostScores").classList.remove("hidden");renderScores();show("game")}else show("game");
-}
-$("submitAnswer").onclick=async()=>{if(selected<0)return;const q=QUESTIONS[order[pos]];if(solo){if(selected===q.a)localScore++;reveal({correct:q.a,why:q.why,ref:q.ref,selected});return}await send("answer",{id:clientId,name,choice:selected});$("submitAnswer").disabled=true;$("answerStatus").textContent="Réponse envoyée ! Attends le maître du jeu."};
-function reveal(data){const q=QUESTIONS[order[pos]];const chosen=(data&&data.selected!==undefined)?data.selected:selected;document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");else if(i===chosen)b.classList.add("wrong")});$("feedback").classList.remove("hidden");$("feedback").innerHTML=`<strong>${chosen===q.a?"🎉 Bravo !":"💡 Bonne réponse : "+q.c[q.a]}</strong><br>${escapeHtml(q.why||"") }<br><span class="small">Référence : ${escapeHtml(q.ref)}</span>`;$("submitAnswer").classList.add("hidden");if(role==="host"||solo)$("nextQuestion").classList.remove("hidden");$("revealAnswer").classList.add("hidden")}
-$("revealAnswer").onclick=async()=>{const q=QUESTIONS[order[pos]];await send("reveal",{correct:q.a,why:q.why,ref:q.ref});reveal({selected:-1})};
-$("nextQuestion").onclick=async()=>{if(solo){pos++;if(pos>=order.length){$("finalScore").textContent=`Tu as obtenu ${localScore} bonne(s) réponse(s) sur ${order.length}.`;show("result")}else showQuestion(order[pos]);return}
- pos++;if(pos>=order.length){const scores=Object.values(players).map(p=>({name:p.name,score:p.score||0})).sort((a,b)=>b.score-a.score);send("finish",{scores});showResults(scores,true)}else{answers={};hostState={order,pos,started:true,question:order[pos]};await send("question",{pos,question:order[pos]});showQuestion(order[pos])}}
-function renderScores(){const sorted=Object.values(players).map(p=>({name:p.name,score:p.score||0})).sort((a,b)=>b.score-a.score);$("scoreList").innerHTML=sorted.map(p=>`<div class="row"><span>${escapeHtml(p.name)}</span><strong>${p.score} pt(s)</strong></div>`).join("")}
-function showResults(scores,isHost){$("finalScore").textContent="Merci d'avoir joué ensemble !";$("finalRanking").innerHTML=(scores||[]).map((p,i)=>`<p>${["🥇","🥈","🥉"][i]||"⭐"} ${escapeHtml(p.name)} — ${p.score} point(s)</p>`).join("");show("result")}
-$("hostStart").onclick=async()=>{order=filtered();if(!order.length)return;pos=0;answers={};Object.values(players).forEach(p=>p.score=0);hostState={order,pos,started:true,question:order[pos]};await send("start",{order,question:order[pos]});showQuestion(order[pos])};
-$("create").onclick=()=>setup(true);$("join").onclick=()=>setup(false);$("solo").onclick=()=>{role="host";$("setupTitle").textContent="Jouer sur un seul écran";$("roomField").classList.add("hidden");$("setupHint").textContent="Passez l'appareil au joueur suivant, ou répondez ensemble.";show("setup")};
-$("continue").onclick=connect;$("backHome").onclick=()=>show("home");$("leave").onclick=()=>{if(channel)db.removeChannel(channel);channel=null;show("home")};$("homeAgain").onclick=()=>{if(channel)db.removeChannel(channel);channel=null;show("home")};$("playAgain").onclick=()=>{if(solo)startSolo();else if(role==="host")$("hostStart").click();else show("lobby")};
-</script>
-</body></html>
+// [question, réponses, index correct, référence]
+const Q={
+bebe:[
+['Qu’est-ce que Noé a construit ?',['🚢 Un bateau','🚗 Une voiture','🏠 Une maison'],0,'Genèse 6:14'],
+['Quel oiseau a rapporté une feuille à Noé ?',['🐔 La poule','🕊️ La colombe','🦉 Le hibou'],1,'Genèse 8:11'],
+['Qu’y avait-il dans le ciel après le déluge ?',['✈️ Un avion','🎈 Un ballon','🌈 Un arc-en-ciel'],2,'Genèse 9:13'],
+['Quels animaux étaient avec Daniel ?',['🦁 Les lions','🐸 Les grenouilles','🐟 Les poissons'],0,'Daniel 6:16'],
+['Quels animaux David gardait-il ?',['🐘 Les éléphants','🐑 Les moutons','🐒 Les singes'],1,'1 Samuel 16:11'],
+['Jésus a donné à la foule du pain et…',['🍦 Des glaces','🍕 Des pizzas','🐟 Des poissons'],2,'Jean 6:9-11'],
+['À quels animaux Rébecca a-t-elle donné à boire ?',['🐫 Les chameaux','🐱 Les chats','🐧 Les pingouins'],0,'Genèse 24:19'],
+['Jésus l’a guéri. Que dit le monsieur content ?',['😴 Bonne nuit','🙏 Merci','😠 Non'],1,'Luc 17:15, 16'],
+['Quel animal saute et fait « coâ coâ » ?',['🦁 Le lion','🐸 La grenouille','🦒 La girafe'],1,'Jeu d’observation'],
+['Combien de poissons y avait-il avec les cinq pains ?',['1️⃣ Un','2️⃣ Deux','5️⃣ Cinq'],1,'Jean 6:9 · janv. 2011'],
+['À Jéricho, qu’est-ce qui est tombé ?',['🧱 Les murs','🌳 Les arbres','🌙 La lune'],0,'Josué 6:20 · janv. 2011'],
+['Joseph a pardonné à ses frères. Que fait-on quand on pardonne ?',['😡 On crie','🙈 On se cache','🤗 Un câlin'],2,'Genèse 50:21 · nov. 2011'],
+['Quel cadeau Rébecca a-t-elle reçu ?',['🚲 Un vélo','💍 Des bijoux','🧸 Un ourson'],1,'Genèse 24:22 · janv. 2012'],
+['Job a toujours continué à aimer qui ?',['🙏 Dieu','🍰 Les gâteaux','⚽ Le ballon'],0,'Job 1:8 · janv. 2012'],
+['Où a-t-on mis le bébé Moïse ?',['🛏️ Dans un lit','🚗 Dans une auto','🧺 Dans un panier'],2,'Exode 2:3'],
+['Comme Noé, qu’est-ce qui est bien ?',['😤 Bouder','👂 Obéir','🏃 Se sauver'],1,'Jérémie 7:23 · oct. 2012'],
+['De quoi David jouait-il ?',['🪕 De la harpe','🥁 Du tambour','🎺 De la trompette'],0,'1 Samuel 16:23'],
+['Que peut-on faire ensemble pour louer Dieu ?',['🎵 Chanter','😢 Se disputer','🧸 Casser des jouets'],0,'Psaume 147:1'],
+['Quel animal a un très long cou ?',['🐘 L’éléphant','🐢 La tortue','🦒 La girafe'],2,'Jeu d’observation']],
+enfant:[
+['Combien de lépreux Jésus a-t-il guéris ?',['3','10','12'],1,'Luc 17:11-19 · sept. 2012'],
+['Combien sont revenus dire merci ?',['Un seul','Cinq','Tous'],0,'Luc 17:15 · sept. 2012'],
+['Combien de personnes ont été sauvées dans l’arche ?',['2','4','8'],2,'1 Pierre 3:20'],
+['Qui a adopté Moïse ?',['La fille de Pharaon','La reine de Saba','Myriam'],0,'Exode 2:10 · sept. 2012'],
+['Comment s’appelaient les parents de Moïse ?',['Abraham et Sara','Amram et Yokébed','Isaac et Rébecca'],1,'Exode 6:20 · sept. 2012'],
+['Qu’a demandé Salomon à Dieu ?',['De l’or','Une longue vie','Un cœur obéissant'],2,'1 Rois 3:9 · oct. 2011'],
+['Avec quoi David a-t-il affronté Goliath ?',['Une fronde','Une épée','Un arc'],0,'1 Samuel 17:49, 50'],
+['Comment s’appelait la mère de Samuel ?',['Ruth','Hanna','Esther'],1,'1 Samuel 1:20'],
+['Que regarde Jéhovah quand il observe une personne ?',['Ses vêtements','Sa taille','Son cœur'],2,'1 Samuel 16:7'],
+['Quelle qualité Rébecca a-t-elle montrée au serviteur ?',['L’hospitalité','La jalousie','La paresse'],0,'Genèse 24:18-25'],
+['Comment Abraham a-t-il reçu ses visiteurs ?',['Avec colère','Avec bonté','Il a refusé de les aider'],1,'Genèse 18:2-5'],
+['Combien de pains Jésus a-t-il utilisés pour la foule ?',['2','5','12'],1,'Jean 6:9 · janv. 2011'],
+['Après le repas, qu’a demandé Jésus aux disciples ?',['De ramasser les restes','De tout jeter','D’aller dormir'],0,'Jean 6:12 · janv. 2011'],
+['Qu’a fait l’armée de Josué pour que Jéricho tombe ?',['Elle a creusé','Elle a mis le feu','Elle a marché autour'],2,'Josué 6 · janv. 2011'],
+['À quoi Proverbes compare-t-il le nom de Jéhovah ?',['À une rivière','À une tour forte','À une étoile'],1,'Proverbes 18:10 · oct. 2011'],
+['Pour combien de pièces d’argent Joseph a-t-il été vendu ?',['20','30','100'],0,'Genèse 37:28 · nov. 2011'],
+['Comment les frères de Joseph l’appelaient-ils ?',['Ce berger','Ce géant','Ce rêveur'],2,'Genèse 37:19 · nov. 2011'],
+['Avec combien de chameaux le serviteur est-il venu ?',['3','10','40'],1,'Genèse 24:10 · janv. 2012'],
+['Qui a voulu détourner Job de Dieu en lui prenant tout ?',['Satan','Pharaon','Goliath'],0,'Job 1 et 2 · janv. 2012']],
+expert:[
+['Quel était le métier de Néhémie à la cour ?',['Scribe','Échanson','Berger'],1,'Néhémie 1:11 · oct. 2012'],
+['Quel roi perse Néhémie servait-il ?',['Artaxerxès','Cyrus','Nabuchodonosor'],0,'Néhémie 2:1 · oct. 2012'],
+['Que signifie le nom Néhémie ?',['Dieu est roi','Don de Dieu','Yah console'],2,'Fiche biblique · oct. 2012'],
+['Hormis la Genèse à Deutéronome, quel livre Moïse a-t-il écrit ?',['Job','Ruth','Josué'],0,'Fiche biblique · sept. 2012'],
+['Moïse resta ferme comme s’il voyait…',['La Terre promise','Celui qui est invisible','Un ange'],1,'Hébreux 11:27'],
+['Comment 2 Pierre appelle-t-il Noé ?',['Ami de Dieu','Chef du peuple','Prédicateur de justice'],2,'2 Pierre 2:5'],
+['Qui a offert un sacrifice que Dieu a approuvé ?',['Abel','Caïn','Lamek'],0,'Genèse 4:4'],
+['Quel prophète a dit : « Me voici ! Envoie-moi » ?',['Jonas','Isaïe','Élie'],1,'Isaïe 6:8'],
+['Quelle leçon tirer de l’histoire de Caïn et Abel ?',['Laisser la colère nous diriger','Maîtriser notre colère','Ne jamais parler'],1,'Genèse 4:6, 7'],
+['Dans quel pays vivaient Taonga et Mwelwa ?',['Au Cameroun','En Zambie','Au Sénégal'],1,'Coin des familles · oct. 2012'],
+['Quel pays est au cœur de l’article « Petit tour au Cameroun » ?',['Le Cameroun','Le Japon','La Suède'],0,'Janvier 2013'],
+['Combien de proverbes Salomon pouvait-il prononcer ?',['300','1 005','3 000'],2,'1 Rois 4:32 · oct. 2011'],
+['Combien de chants de Salomon sont mentionnés ?',['500','1 005','3 000'],1,'1 Rois 4:32 · oct. 2011'],
+['Quel autre nom Salomon a-t-il reçu ?',['Yedidia','Hoshéa','Israël'],0,'2 Samuel 12:25 · oct. 2011'],
+['Quel autre nom portait Josué ?',['Caleb','Éléazar','Hoshéa'],2,'Nombres 13:16 · janv. 2011'],
+['« Quant à moi et à ma maisonnée… » Quelle est la suite ?',['nous partirons','nous servirons Jéhovah','nous bâtirons'],1,'Josué 24:15 · janv. 2011'],
+['Combien d’enfants Job a-t-il eus en tout ?',['14 fils et 6 filles','7 fils et 3 filles','12 fils et 1 fille'],0,'Job 1:2 ; 42:13 · janv. 2012'],
+['Où Job vivait-il ?',['À Ur','À Jéricho','À Outs'],2,'Job 1:1 · janv. 2012'],
+['Pourquoi Pharaon a-t-il élevé Joseph ?',['Il était très fort','L’esprit de Dieu le rendait sage','Il était de sa famille'],1,'Genèse 41:38-41 · nov. 2011']]};
+const MIME=['Mime un marteau qui construit !','Bats des ailes !','Dessine un arc-en-ciel avec le bras !','Rugis comme un lion !','Fais « bêêê » !','Nage comme un poisson !','Marche comme un chameau !','Fais un câlin et dis merci !','Saute comme une grenouille !','Chante ta chanson préférée !','Étire ton cou comme une girafe !','Montre deux doigts qui nagent !','Fais tomber une tour imaginaire !','Fais un gros câlin !','Montre ton plus beau bracelet imaginaire !','Envoie un bisou vers le ciel !','Berce un bébé dans tes bras !','Mets la main derrière l’oreille !','Joue de la harpe avec tes doigts !'];
+const AV=['🦁','🦒','🐼','🐘','🐵','🦓','🐰','🐻','🦜'],LV={bebe:'3–5 ans',enfant:'6–10 ans',expert:'11 ans et +'},TM=['🔴 Équipe rouge','🔵 Équipe bleue'];
+const app=document.getElementById('app'),$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+let myId=store('gaf-id')||store('gaf-id',Math.random().toString(36).slice(2))||Math.random().toString(36).slice(2);
+let host=false,local=false,code='',ch,me,S,shown='',mute=false,ac,deadline=0,myPick=null,heard=false;
+
+function beep(notes,soft){if(mute)return;ac=ac||new AudioContext();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.type=soft?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(soft?.08:.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}
+function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}/gu,''));u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}
+function party(){for(let i=0;i<30;i++){const d=document.createElement('span');d.className='fall';d.textContent=['🎉','⭐','🌈','🎈'][i%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),4200)}}
+const sound=()=>`<button onclick="mute=!mute;this.textContent=mute?'🔇 Son coupé':'🔊 Son activé'">${mute?'🔇 Son coupé':'🔊 Son activé'}</button>`;
+
+function home(){app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
+<div class="card"><h2>Rejoindre une partie</h2>
+<input id="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" value="${esc(new URLSearchParams(location.search).get('salle')||'')}">
+<input id="nom" maxlength="12" placeholder="Ton prénom"><br>
+<select id="av">${AV.map(a=>`<option>${a}</option>`).join('')}</select>
+<select id="lv">${Object.entries(LV).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+<select id="tm">${TM.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><br>
+<label><input type="checkbox" id="help"> Un adulte m’aide (mode 3–5 ans)</label><br>
+<button class="go" onclick="join()">Rejoindre</button> <button onclick="solo()">Jouer sur cet écran</button></div>
+<div class="card"><h2>Espace parent</h2>
+<select id="sec">${[10,20,30,60].map(n=>`<option value="${n}" ${n==20?'selected':''}>${n} secondes</option>`).join('')}</select>
+<select id="nb"><option value="8">8 questions</option><option value="12" selected>12 questions</option><option value="19">19 questions</option></select>
+<select id="teams"><option value="">Chacun pour soi</option><option value="1">En équipes</option></select><br>
+<button class="go" onclick="create()">Créer la salle</button></div>${sound()}`}
+
+function connect(ready){
+if(!SUPABASE_URL||!SUPABASE_ANON_KEY||!window.supabase){alert('Multijoueur indisponible : ajoutez l’URL et la clé Supabase dans index.html.');return}
+ch=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY).channel('quiz-'+code);
+ch.on('broadcast',{event:'hello'},({payload:p})=>host&&hello(p))
+.on('broadcast',{event:'answer'},({payload:p})=>host&&answer(p))
+.on('broadcast',{event:'state'},({payload:p})=>{if(!host){S=p;view()}})
+.subscribe(s=>{if(s=='SUBSCRIBED')ready()})}
+const send=(event,payload)=>ch&&ch.send({type:'broadcast',event,payload});
+
+function join(){code=$('#code').value.trim();const n=$('#nom').value.trim();if(!/^\d{6}$/.test(code)||!n)return alert('Entre le code à 6 chiffres et ton prénom.');
+me={id:myId,n,a:$('#av').value,l:$('#lv').value,t:+$('#tm').value,help:$('#help').checked};beep([523,659],1);say('Bonjour '+n);
+connect(()=>{app.innerHTML='<div class="card"><h2>En attente du parent…</h2><p>Si rien ne se passe, vérifie le code.</p></div>';send('hello',me);setInterval(()=>(!S||!S.players.some(p=>p.id==myId))&&send('hello',me),3000)})}
+function fresh(teams,sec){const order=Q.bebe.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,+$('#nb').value);S={order,phase:'lobby',r:0,sec,teams,players:[],ans:{}}}
+function create(){const sec=+$('#sec').value,teams=!!$('#teams').value;code=String(Math.floor(100000+Math.random()*900000));beep([523]);
+connect(()=>{host=true;fresh(teams,sec);view();setInterval(sync,3000)})}
+function solo(){me={id:myId,n:$('#nom').value.trim()||'Joueur',a:$('#av').value,l:$('#lv').value,t:+$('#tm').value,help:$('#help').checked};host=local=true;fresh(false,+$('#sec').value);S.players=[{...me,s:0}];next()}
+
+function sync(){if(host&&!local)send('state',{...S,left:Math.max(0,deadline-Date.now())})}
+function hello(p){if(!p||!Q[p.l]||!AV.includes(p.a))return;if(!S.players.some(x=>x.id==p.id)&&S.players.length<20){S.players.push({id:p.id,n:String(p.n).slice(0,12),a:p.a,l:p.l,t:p.t?1:0,s:0});beep([660],1)}sync();view()}
+function answer({id,r,c}){const p=S.players.find(x=>x.id==id);if(!p||S.phase!='q'||r!=S.r||id in S.ans||![0,1,2].includes(c))return;
+if(p.l!='bebe'&&Date.now()>deadline+1500)return;S.ans[id]={c,ms:Math.max(0,deadline-Date.now())};
+if(Object.keys(S.ans).length==S.players.length)reveal();else{sync();view()}}
+function next(){if(S.phase!='lobby')S.r++;if(S.r>=S.order.length){S.phase='end'}else{S.phase='q';S.ans={};myPick=null;deadline=Date.now()+S.sec*1000}sync();view()}
+function reveal(){if(S.phase!='q')return;S.phase='reveal';S.players.forEach(p=>{const a=S.ans[p.id];if(!a)return;if(p.l=='bebe')p.s+=100;else if(a.c==Q[p.l][S.order[S.r]][2])p.s+=100+Math.round(50*a.ms/(S.sec*1000))});sync();view()}
+function pick(c){if(myPick!==null)return;myPick=c;document.querySelectorAll('.ans').forEach((b,i)=>{b.disabled=true;if(i==c)b.classList.add('picked')});beep([440],me.l=='bebe');
+const m={id:myId,r:S.r,c};local?answer(m):send('answer',m)}
+
+function board(){const kids=S.players.filter(p=>p.l=='bebe'),big=S.players.filter(p=>p.l!='bebe').sort((a,b)=>b.s-a.s);
+let h=big.map((p,i)=>`<p>${['🥇','🥈','🥉'][i]||'👏'} ${p.a} ${esc(p.n)} : ${p.s} points</p>`).join('');
+if(kids.length)h+='<h3>Nos petits champions</h3>'+kids.map(p=>`<p>${p.a} ${esc(p.n)} ${'⭐'.repeat(p.s/100)||'🌟'}</p>`).join('');
+if(S.teams)h+='<h3>Équipes (moyenne)</h3>'+TM.map((t,i)=>{const m=S.players.filter(p=>p.t==i);return`<p>${t} : ${m.length?Math.round(m.reduce((s,p)=>s+p.s,0)/m.length):0}</p>`}).join('');
+return`<div class="card">${h}</div>`}
+
+function view(){
+const boss=host&&!local,p=local?S.players[0]:S.players.find(x=>x.id==myId);if(!boss&&!p)return;
+const key=S.phase+S.r,changed=key!=shown;shown=key;
+if(S.phase=='lobby'){const link=location.origin+location.pathname+'?salle='+code;
+app.innerHTML=boss?`<h1>Code de la salle<br>${code}</h1><p>${esc(link)}</p><div class="card">${S.players.map(x=>`<p>${x.a} ${esc(x.n)} (${LV[x.l]})</p>`).join('')||'En attente des joueurs…'}</div><button class="go" onclick="next()" ${S.players.length?'':'disabled'}>Lancer le quiz</button>${sound()}`:`<div class="card"><h1>${p.a}</h1><h2>Tu es dans la partie, ${esc(p.n)} !</h2></div>${sound()}`;return}
+if(S.phase=='end'){if(changed){app.innerHTML=`<h1>🏆 Bravo à toute la famille !</h1>${board()}${boss||local?'<button class="go" onclick="location.reload()">Nouvelle partie</button>':''}`;party();beep([523,659,784,1047])}return}
+if(boss){const rev=S.phase=='reveal';
+app.innerHTML=`<h2>Question ${S.r+1} sur ${S.order.length}</h2><h1 id="t"></h1>${Object.keys(LV).filter(l=>S.players.some(x=>x.l==l)).map(l=>{const q=Q[l][S.order[S.r]];return`<div class="card"><p>${LV[l]}</p><h3>${q[0]}</h3><p>${q[1].join(' &nbsp; / &nbsp; ')}</p>${rev?`<h3>✅ ${q[1][q[2]]}</h3><p>${q[3]}</p>${l=='bebe'?`<p>🎭 ${MIME[S.order[S.r]]}</p>`:''}`:`<button onclick="say(Q.${l}[S.order[S.r]][0])">🔊 Lire</button>`}</div>`}).join('')}
+<p>${Object.keys(S.ans).length} réponse(s) sur ${S.players.length}</p>${rev?board()+'<button class="go" onclick="next()">Continuer</button>':'<button class="go" onclick="reveal()">Montrer les réponses</button>'}${sound()}`;
+if(changed&&rev)beep([523,784]);return}
+if(!changed)return;
+const q=Q[p.l][S.order[S.r]],baby=p.l=='bebe';
+if(S.phase=='q'){if(!local){myPick=p.id in S.ans?S.ans[p.id].c:null;deadline=Date.now()+S.left}
+app.innerHTML=`<h2 id="t"></h2>${baby&&me.help?'<p>Adulte : lisez la question et montrez chaque image.</p>':''}<h1>${q[0]}</h1><button onclick="say(Q.${p.l}[S.order[S.r]][0]+'. '+Q.${p.l}[S.order[S.r]][1].join(', '))">🔊 Écouter</button><div class="${baby?'baby':''}">${q[1].map((a,i)=>{const [e,...w]=a.split(' ');return`<button class="ans" onclick="pick(${i})">${baby?`<b>${e}</b>${w.join(' ')}`:a}</button>`}).join('')}</div>${sound()}`;
+if(myPick!==null){const c=myPick;myPick=null;document.querySelectorAll('.ans').forEach((b,i)=>{b.disabled=true;if(i==c)b.classList.add('picked')});myPick=c}
+if(baby&&!me.help)say(q[0]+'. '+q[1].join(', '))}
+else{const good=S.ans[p.id]?.c===q[2],t=baby?(good?'Bravo !':'Bien essayé !'):(good?'Bonne réponse !':'Presque ! On apprend ensemble.');
+app.innerHTML=`<div class="card"><h1>${good?'🎉':'🤗'} ${t}</h1><h2>${q[1][q[2]]}</h2><p>${q[3]}</p>${baby?`<h3>🎭 ${MIME[S.order[S.r]]}</h3>`:''}<p>${baby?'⭐':p.s+' points'}</p></div>${local?'<button class="go" onclick="next()">Continuer</button>':''}`;
+if(baby){say(t+' '+MIME[S.order[S.r]]);beep([523,659,784],1)}else beep(good?[659,988]:[330,294],!good);if(good)party()}}
+
+let last=0;
+setInterval(()=>{const el=$('#t');if(!el||S.phase!='q')return;const s=Math.ceil((deadline-Date.now())/1000),baby=!host||local?(me.l=='bebe'):false;
+el.textContent=baby?'Prends ton temps 🐢':s>0?'⏱️ '+s:'⏱️ Temps écoulé';
+if(!baby&&s!=last&&s>0&&s<=5)beep([880],1);last=s;
+if(host&&!baby&&s<=0&&!S.players.some(p=>p.l=='bebe'&&!(p.id in S.ans)))reveal()},250);
+home();
+</script></body></html>
