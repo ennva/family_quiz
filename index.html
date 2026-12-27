@@ -12,6 +12,7 @@ button,input,select{font:inherit;font-weight:800;padding:13px 16px;margin:5px;bo
 button{cursor:pointer;background:#eaf1f5}button:disabled{opacity:.45}.go{background:var(--teal);color:#fff}
 .ans{display:block;width:100%;margin:10px 0;background:#f4f8fa;border:3px solid var(--line);color:var(--ink);font-size:1.2rem}
 .baby{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.baby .ans{min-height:140px;font-size:1rem}.baby b{display:block;font-size:3.5rem}
+.verset{display:inline-block;padding:10px 14px;border-radius:12px;background:#e1f6f1;color:#075e50;font-weight:800}
 .picked{opacity:1!important;border-color:var(--teal);background:#e8faf6}
 .fall{position:fixed;top:-40px;font-size:28px;animation:f 3s linear forwards;pointer-events:none}@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.fall{display:none}}
@@ -188,6 +189,15 @@ function draw(l,n){let seen=[];try{seen=JSON.parse(store('gaf-vu-'+l))||[]}catch
 const key=q=>q[0]+q[1][q[2]],best=a=>mix(a).sort((a,b)=>seen.includes(key(a))-seen.includes(key(b)));
 const base=best(Q[l]).slice(0,Math.ceil(n/2)),r=mix([...base,...best(extra(l)).slice(0,n-base.length)]);
 store('gaf-vu-'+l,JSON.stringify([...seen,...r.map(key)].slice(-250)));return r}
+const BIBLE='https://www.jw.org/fr/biblioth%C3%A8que/bible/bible-d-etude/livres/';
+function link(ref){let book='';return ref.split(' ; ').map(part=>{
+const name=[...BOOKS,'Psaume'].find(b=>part.startsWith(b+' '));if(name)book=name;
+const m=book&&part.slice(name?name.length+1:0).match(/^(\d+)(?::(\d+)(?:(?:-|, )(\d+))?)?/);if(!m)return part;
+const full=book=='Psaume'?'Psaumes':book,i=BOOKS.indexOf(full)+1,id=v=>'v'+i+m[1].padStart(3,'0')+String(v).padStart(3,'0');
+const url=BIBLE+encodeURIComponent(full.replace(/ /g,'-'))+'/'+m[1]+'/'+(m[2]?'#'+id(m[2])+(m[3]?'-'+id(m[3]):''):'');
+const len=(name?name.length+1:0)+m[0].length;
+return`<a class="verset" href="${url}" target="_blank" rel="noopener" onclick="return verse(this.href)">📖 ${part.slice(0,len)}</a>${part.slice(len)}`}).join(' ; ')}
+function verse(url){const w=window.open(url,'verset','popup,width=480,height=640,left='+Math.max(0,(screen.width-480)/2)+',top=60');if(!w)return true;w.opener=null;w.focus();return false}
 const app=document.getElementById('app'),$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
@@ -199,7 +209,7 @@ function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel()
 function party(){for(let i=0;i<30;i++){const d=document.createElement('span');d.className='fall';d.textContent=['🎉','⭐','🌈','🎈'][i%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 const sound=()=>`<button onclick="mute=!mute;this.textContent=mute?'🔇 Son coupé':'🔊 Son activé'">${mute?'🔇 Son coupé':'🔊 Son activé'}</button>`;
 
-function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 3</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
+function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 4</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
 <div class="card"><h2>Rejoindre une partie</h2>
 <input id="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" value="${esc(new URLSearchParams(location.search).get('salle')||'')}">
 <input id="nom" maxlength="12" placeholder="Ton prénom"><br>
@@ -257,7 +267,7 @@ if(S.phase=='lobby'){const link=location.origin+location.pathname+'?salle='+code
 app.innerHTML=boss?`<h1>Code de la salle<br>${code}</h1><p>${esc(link)}</p><div class="card">${S.players.map(x=>`<p>${x.a} ${esc(x.n)} (${LV[x.l]})</p>`).join('')||'En attente des joueurs…'}</div><button class="go" onclick="next()" ${S.players.length?'':'disabled'}>Lancer le quiz</button>${sound()}`:`<div class="card"><h1>${p.a}</h1><h2>Tu es dans la partie, ${esc(p.n)} !</h2><p>${LV[p.l]}</p><button onclick="leave()">← Modifier</button></div>${sound()}`;return}
 if(S.phase=='end'){if(changed){app.innerHTML=`<h1>🏆 Bravo à toute la famille !</h1>${board()}${boss||local?'<button class="go" onclick="location.reload()">Nouvelle partie</button>':''}`;party();beep([523,659,784,1047])}return}
 if(boss){const rev=S.phase=='reveal';
-app.innerHTML=`<h2>Question ${S.r+1} sur ${S.n}</h2><h1 id="t"></h1>${Object.keys(LV).filter(l=>S.players.some(x=>x.l==l)).map(l=>{const q=S.cur[l];return`<div class="card"><p>${LV[l]}</p><h3>${q[0]}</h3><p>${q[1].join(' &nbsp; / &nbsp; ')}</p>${rev?`<h3>✅ ${q[1][q[2]]}</h3><p>${q[3]}</p>${l=='bebe'?`<p>🎭 ${MIME[S.m]}</p>`:''}`:`<button onclick="say(S.cur.${l}[0])">🔊 Lire</button>`}</div>`}).join('')}
+app.innerHTML=`<h2>Question ${S.r+1} sur ${S.n}</h2><h1 id="t"></h1>${Object.keys(LV).filter(l=>S.players.some(x=>x.l==l)).map(l=>{const q=S.cur[l];return`<div class="card"><p>${LV[l]}</p><h3>${q[0]}</h3><p>${q[1].join(' &nbsp; / &nbsp; ')}</p>${rev?`<h3>✅ ${q[1][q[2]]}</h3><p>${link(q[3])}</p>${l=='bebe'?`<p>🎭 ${MIME[S.m]}</p>`:''}`:`<button onclick="say(S.cur.${l}[0])">🔊 Lire</button>`}</div>`}).join('')}
 <p>${Object.keys(S.ans).length} réponse(s) sur ${S.players.length}</p>${rev?board()+'<button class="go" onclick="next()">Continuer</button>':'<button class="go" onclick="reveal()">Montrer les réponses</button>'}${sound()}`;
 if(changed&&rev)beep([523,784]);return}
 if(!changed)return;
@@ -267,7 +277,7 @@ app.innerHTML=`<h2 id="t"></h2>${baby&&me.help?'<p>Adulte : lisez la question et
 app.insertAdjacentHTML('beforeend','<p id="note"></p>'+(local?'<button class="go" onclick="reveal()">Valider ✔</button>':''));mark();
 if(baby&&!me.help)say(q[0]+'. '+q[1].join(', '))}
 else{const good=S.ans[p.id]?.c===q[2],t=baby?(good?'Bravo !':'Bien essayé !'):(good?'Bonne réponse !':'Presque ! On apprend ensemble.');
-app.innerHTML=`<div class="card"><h1>${good?'🎉':'🤗'} ${t}</h1><h2>${q[1][q[2]]}</h2><p>${q[3]}</p>${baby?`<h3>🎭 ${MIME[S.m]}</h3>`:''}<p>${baby?'⭐':p.s+' points'}</p></div>${local?'<button class="go" onclick="next()">Continuer</button>':''}`;
+app.innerHTML=`<div class="card"><h1>${good?'🎉':'🤗'} ${t}</h1><h2>${q[1][q[2]]}</h2><p>${link(q[3])}</p>${baby?`<h3>🎭 ${MIME[S.m]}</h3>`:''}<p>${baby?'⭐':p.s+' points'}</p></div>${local?'<button class="go" onclick="next()">Continuer</button>':''}`;
 if(baby){say(t+' '+MIME[S.m]);beep([523,659,784],1)}else beep(good?[659,988]:[330,294],!good);if(good)party()}}
 
 let last=0;
