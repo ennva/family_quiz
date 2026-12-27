@@ -142,10 +142,15 @@ st.textContent='Gratuit · En français';if(id!==room||(S&&d.v<=S.v))return;
 host=d.host;local=false;code=d.code;if(!host){myId=d.me;me={...d.players.find(p=>p.id==d.me),help:last0&&last0.help}}S=d;deadline=Date.now()+d.left;view();if(d.phase=='end')stop()}
 document.addEventListener('visibilitychange',()=>!document.hidden&&refresh());
 async function leave(){if(room)await act('leave_room');stop();S=me=null;shown='';myPick=null;home()}
+function authError(e){console.error(e);const t={anonymous_provider_disabled:'Les connexions anonymes sont désactivées dans Supabase (Authentication > Sign In / Providers).',
+signup_disabled:'Les inscriptions sont désactivées dans Supabase : activez « Allow new users to sign up ».',
+captcha_failed:'La protection CAPTCHA est activée dans Supabase : désactivez-la.',
+over_request_rate_limit:'Trop d’essais depuis ce réseau : réessayez plus tard.'}[e.code];
+return'Connexion impossible.\n'+(t||e.message)+'\n['+(e.code||e.status)+']'}
 const form=()=>({id:myId,n:$('#nom').value.trim().slice(0,12),a:$('#av').value,l:$('#lv').value,t:+$('#tm').value,help:$('#help').checked});
 async function join(){const c=$('#code').value.trim(),f=form();if(!/^\d{6}$/.test(c)||!f.n)return alert('Entre le code à 6 chiffres et ton prénom.');if(!client())return;
 last0=f;code=c;beep([523,659],1);say('Bonjour '+f.n);
-if(!(await sb.auth.getSession()).data.session){const{error}=await sb.auth.signInAnonymously();if(error)return alert('Connexion impossible.')}
+if(!(await sb.auth.getSession()).data.session){const{error}=await sb.auth.signInAnonymously();if(error)return alert(authError(error))}
 stop();S=null;shown='';host=local=false;
 try{const id=await rpc('join_room',{p_code:c,p_nick:f.n,p_avatar:f.a,p_age:f.l,p_team:f.t});if(!id)return alert('Code inconnu, expiré, ou trop d’essais.');await openRoom(id)}catch(e){alert(e.message)}}
 async function create(){const a={p_total:+$('#nb').value,p_seconds:+$('#sec').value,p_teams:!!$('#teams').value},email=$('#mail').value.trim(),password=$('#pass').value;if(!client())return;beep([523]);
