@@ -181,9 +181,9 @@ const C='🔴 rouge,🔵 bleu,🟢 vert,🟡 jaune,🟣 violet,🟠 orange,⚫ n
 C.forEach(x=>out.push(mk('Touche la couleur '+x.split(' ')[1]+' !',x,C,'Jeu des couleurs')));return out}
 const W=l=='enfant'?W1:W2,names=W.map(x=>x[1]),out=W.map(([c,n,r])=>mk('Qui '+c+' ?',n,names,r));
 if(l=='enfant'){NB.forEach(([q,n,r])=>out.push(mk(q,n,['3','4','5','7','10','12','30','40','66','300'],r)));
-for(let i=0;i<38;i++)out.push(mk('Quel livre de la Bible vient juste après '+BOOKS[i]+' ?',BOOKS[i+1],BOOKS.slice(Math.max(0,i-3),i+6).filter(b=>b!=BOOKS[i]),'Ordre des livres'))}
+for(let i=0;i<38;i++)out.push(mk('Quel livre de la Bible vient juste après '+BOOKS[i]+' ?',BOOKS[i+1],BOOKS.slice(Math.max(0,i-3),i+6).filter(b=>b!=BOOKS[i]),BOOKS[i+1]+' 1 · ordre des livres'))}
 else{W.forEach(([c,n,r])=>out.push(mk('Dans quel livre lit-on que '+n+' '+c.replace(/^voulait/,'voulait')+' ?',r.replace(/ \d+(:.*)?$/,''),BOOKS,r)));
-for(let i=40;i<66;i++)out.push(mk('Quel livre de la Bible vient juste avant '+BOOKS[i]+' ?',BOOKS[i-1],BOOKS.slice(i-4,i+4).filter(b=>b!=BOOKS[i]),'Ordre des livres'))}
+for(let i=40;i<66;i++)out.push(mk('Quel livre de la Bible vient juste avant '+BOOKS[i]+' ?',BOOKS[i-1],BOOKS.slice(i-4,i+4).filter(b=>b!=BOOKS[i]),BOOKS[i-1]+' 1 · ordre des livres'))}
 return out}
 function draw(l,n){let seen=[];try{seen=JSON.parse(store('gaf-vu-'+l))||[]}catch(e){}
 const key=q=>q[0]+q[1][q[2]],best=a=>mix(a).sort((a,b)=>seen.includes(key(a))-seen.includes(key(b)));
