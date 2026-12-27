@@ -18,12 +18,9 @@ button{cursor:pointer;background:#eaf1f5}button:disabled{opacity:.45}.go{backgro
 @media(prefers-reduced-motion:reduce){.fall{display:none}}
 </style></head><body><header>🌈 LA GRANDE AVENTURE EN FAMILLE <span>Gratuit · En français</span></header><main id="app"></main>
 <footer style="font-size:.8rem;padding:16px">Un jeu familial non officiel, inspiré des quiz en direct. Les références sont indiquées avec les réponses.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
-// ⚙️ COLLEZ ICI LES DEUX VALEURS DE VOTRE V1
-const SUPABASE_URL='https://monmgktqmscadiucmyey.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_dZdX_5lj7zO4aeodMGn0Ww_CvrirFnc'; // clé publique « anon » uniquement, jamais « service_role »
-
 // [question, réponses, index correct, référence]
 const Q={
 bebe:[
@@ -90,104 +87,10 @@ const MIME=['Mime un marteau qui construit !','Bats des ailes !','Dessine un arc
 const AV=['🦁','🦒','🐼','🐘','🐵','🦓','🐰','🐻','🦜'],LV={bebe:'3–5 ans',enfant:'6–10 ans',expert:'11 ans et +'},TM=['🔴 Équipe rouge','🔵 Équipe bleue'];
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const mk=(q,ok,pool,ref)=>{const c=mix([ok,...mix([...new Set(pool)].filter(x=>x!==ok)).slice(0,2)]);return[q,c,c.indexOf(ok),ref]};
-const rows=t=>t.trim().split('\n').map(x=>x.split('|'));
 const BOOKS='Genèse,Exode,Lévitique,Nombres,Deutéronome,Josué,Juges,Ruth,1 Samuel,2 Samuel,1 Rois,2 Rois,1 Chroniques,2 Chroniques,Esdras,Néhémie,Esther,Job,Psaumes,Proverbes,Ecclésiaste,Chant de Salomon,Isaïe,Jérémie,Lamentations,Ézékiel,Daniel,Osée,Joël,Amos,Abdias,Jonas,Michée,Nahum,Habacuc,Sophonie,Aggée,Zacharie,Malachie,Matthieu,Marc,Luc,Jean,Actes,Romains,1 Corinthiens,2 Corinthiens,Galates,Éphésiens,Philippiens,Colossiens,1 Thessaloniciens,2 Thessaloniciens,1 Timothée,2 Timothée,Tite,Philémon,Hébreux,Jacques,1 Pierre,2 Pierre,1 Jean,2 Jean,3 Jean,Jude,Révélation'.split(',');
-const W1=rows(`
-a construit l’arche|Noé|Genèse 6
-a été avalé par un grand poisson|Jonas|Jonas 1:17
-a été jeté dans la fosse aux lions|Daniel|Daniel 6
-a vaincu Goliath|David|1 Samuel 17
-a reçu les Dix Commandements|Moïse|Exode 31:18
-a été vendu par ses frères|Joseph|Genèse 37
-a été la première femme|Ève|Genèse 3:20
-a été le premier homme|Adam|Genèse 2:7
-a tué un lion à mains nues grâce à l’esprit de Dieu|Samson|Juges 14:6
-est devenue reine et a sauvé son peuple|Esther|Esther 7
-a grimpé dans un arbre pour voir Jésus|Zachée|Luc 19:4
-a baptisé Jésus|Jean le Baptiseur|Matthieu 3:13
-a renié Jésus trois fois|Pierre|Luc 22:61
-a trahi Jésus|Judas|Luc 22:48
-a été la mère de Jésus|Marie|Luc 1:31
-a dit « Là où tu iras, j’irai »|Ruth|Ruth 1:16
-a été appelé par Dieu la nuit quand il était enfant|Samuel|1 Samuel 3
-a demandé un cœur obéissant|Salomon|1 Rois 3:9
-a mené l’armée autour de Jéricho|Josué|Josué 6
-a donné à boire à des chameaux|Rébecca|Genèse 24
-a tué son frère|Caïn|Genèse 4:8
-a été appelé ami de Jéhovah|Abraham|Jacques 2:23
-a ri en apprenant qu’elle aurait un fils|Sara|Genèse 18:12
-a été emporté dans une tempête de vent|Élie|2 Rois 2:11
-a entendu son ânesse parler|Balaam|Nombres 22:28
-a été ressuscité après quatre jours|Lazare|Jean 11
-a rebâti les murailles de Jérusalem|Néhémie|Néhémie 6:15
-a été le premier grand prêtre d’Israël|Aaron|Exode 28:1
-a caché deux espions à Jéricho|Rahab|Josué 2
-a vaincu les Madianites avec 300 hommes|Gédéon|Juges 7`);
-const W2=rows(`
-a vécu le plus longtemps|Metoushélah|Genèse 5:27
-a été juge et prophétesse|Débora|Juges 4:4
-a quitté le bureau des impôts pour suivre Jésus|Matthieu|Matthieu 9:9
-a été tué à coups de pierres après son discours|Étienne|Actes 7
-est tombé d’une fenêtre pendant un discours|Eutychus|Actes 20:9
-a été ressuscitée par Pierre|Dorcas|Actes 9:40
-a succédé au prophète Élie|Élisée|2 Rois 2
-a été guéri de la lèpre dans le Jourdain|Naamân|2 Rois 5:14
-est devenu roi à huit ans|Josias|2 Rois 22:1
-a eu la vision des os desséchés|Ézékiel|Ézékiel 37
-a été jeté dans une citerne boueuse|Jérémie|Jérémie 38:6
-a écrit sous la dictée de Jérémie|Baruch|Jérémie 36:4
-a prié au tabernacle pour avoir un fils|Hanna|1 Samuel 1
-a repris David au moyen d’une histoire|Nathân|2 Samuel 12
-a été le premier roi d’Israël|Saül|1 Samuel 10
-a comploté contre les Juifs de Perse|Haman|Esther 3
-a élevé sa cousine Esther|Mardochée|Esther 2:7
-a apporté du pain et du vin à Abraham|Melchisédech|Genèse 14:18
-a lutté avec un ange|Jacob|Genèse 32:24
-a vendu son droit d’aînesse|Ésaü|Genèse 25:33
-a remplacé Judas parmi les apôtres|Matthias|Actes 1:26
-a été la grand-mère de Timothée|Loïs|2 Timothée 1:5
-a été instruit plus exactement par Priscille et Aquila|Apollos|Actes 18:26
-a livré Jésus pour qu’on l’exécute|Pilate|Matthieu 27:26
-a été un juge gaucher|Éhoud|Juges 3:15
-voulait voir les marques des clous pour croire|Thomas|Jean 20:25
-a été changé en bête pendant un temps|Neboukadnetsar|Daniel 4
-a touché l’arche et en est mort|Ouzza|2 Samuel 6:7
-a menti avec Saphira au sujet d’un champ|Ananias|Actes 5
-a ouvert sa maison à Paul à Philippes|Lydie|Actes 16:14`);
-const NB=rows(`
-Combien de jours a-t-il plu pendant le déluge ?|40|Genèse 7:12
-Combien d’apôtres Jésus a-t-il choisis ?|12|Luc 6:13
-Combien de commandements étaient sur les tablettes ?|10|Exode 34:28
-Combien de fils Jacob avait-il ?|12|Genèse 35:22
-Combien de pierres David a-t-il choisies ?|5|1 Samuel 17:40
-Combien d’années Israël a-t-il passées dans le désert ?|40|Nombres 14:33
-Le septième jour, combien de fois a-t-on fait le tour de Jéricho ?|7|Josué 6:15
-Combien de plaies ont frappé l’Égypte ?|10|Exode 7 à 12
-Combien de jours Jonas est-il resté dans le poisson ?|3|Jonas 1:17
-Combien de fils Noé avait-il ?|3|Genèse 6:10
-Combien d’hommes Gédéon a-t-il gardés ?|300|Juges 7:7
-Depuis combien de jours Lazare était-il dans la tombe ?|4|Jean 11:39
-Combien de pièces d’argent Judas a-t-il reçues ?|30|Matthieu 26:15
-Quel âge avait Jésus quand ses parents l’ont retrouvé au temple ?|12|Luc 2:42
-Combien de jours Jésus a-t-il jeûné dans le désert ?|40|Matthieu 4:2
-Combien de livres la Bible compte-t-elle ?|66|Table de la Bible`);
-function extra(l){
-if(l=='bebe'){const out=[],E='🦁 le lion,🐘 l’éléphant,🦒 la girafe,🐵 le singe,🐸 la grenouille,🐢 la tortue,🐑 le mouton,🐫 le chameau,🐟 le poisson,🕊️ la colombe,🐶 le chien,🐱 le chat,🐮 la vache,🐷 le cochon,🐴 le cheval,🐰 le lapin,🐻 l’ours,🦓 le zèbre,🐝 l’abeille,🦋 le papillon,🌳 l’arbre,🌸 la fleur,☀️ le soleil,🌙 la lune,⭐ l’étoile,🌈 l’arc-en-ciel,🍎 la pomme,🍌 la banane,🍞 le pain,🏠 la maison,🚢 le bateau'.split(',');
-E.forEach(x=>out.push(mk('Trouve '+x.slice(x.indexOf(' ')+1)+' !',x,E,'Jeu d’observation')));
-['🐟 poissons','🐑 moutons','⭐ étoiles','🍞 pains','🐫 chameaux','🕊️ colombes','🍎 pommes','🌳 arbres','🦁 lions'].forEach(x=>{const[e,w]=x.split(' ');for(let n=1;n<6;n++)out.push(mk(e.repeat(n)+' Combien de '+w+' vois-tu ?',n+'️⃣',[1,2,3,4,5].map(i=>i+'️⃣'),'Jeu de comptage'))});
-const S9='🐮 meuh,🐑 bêê,🐶 ouaf,🐱 miaou,🐸 coâ,🦁 grrr,🐔 cot cot,🐷 groin,🦆 coin coin,🐝 bzzz'.split(',');
-S9.forEach(x=>{const[e,...w]=x.split(' ');out.push(mk('Qui fait « '+w.join(' ')+' » ?',e,S9.map(y=>y.split(' ')[0]),'Jeu des sons'))});
-const C='🔴 rouge,🔵 bleu,🟢 vert,🟡 jaune,🟣 violet,🟠 orange,⚫ noir,⚪ blanc,🟤 marron'.split(',');
-C.forEach(x=>out.push(mk('Touche la couleur '+x.split(' ')[1]+' !',x,C,'Jeu des couleurs')));return out}
-const W=l=='enfant'?W1:W2,names=W.map(x=>x[1]),out=W.map(([c,n,r])=>mk('Qui '+c+' ?',n,names,r));
-if(l=='enfant'){NB.forEach(([q,n,r])=>out.push(mk(q,n,['3','4','5','7','10','12','30','40','66','300'],r)));
-for(let i=0;i<38;i++)out.push(mk('Quel livre de la Bible vient juste après '+BOOKS[i]+' ?',BOOKS[i+1],BOOKS.slice(Math.max(0,i-3),i+6).filter(b=>b!=BOOKS[i]),BOOKS[i+1]+' 1 · ordre des livres'))}
-else{W.forEach(([c,n,r])=>out.push(mk('Dans quel livre lit-on que '+n+' '+c.replace(/^voulait/,'voulait')+' ?',r.replace(/ \d+(:.*)?$/,''),BOOKS,r)));
-for(let i=40;i<66;i++)out.push(mk('Quel livre de la Bible vient juste avant '+BOOKS[i]+' ?',BOOKS[i-1],BOOKS.slice(i-4,i+4).filter(b=>b!=BOOKS[i]),BOOKS[i-1]+' 1 · ordre des livres'))}
-return out}
 function draw(l,n){let seen=[];try{seen=JSON.parse(store('gaf-vu-'+l))||[]}catch(e){}
 const key=q=>q[0]+q[1][q[2]],best=a=>mix(a).sort((a,b)=>seen.includes(key(a))-seen.includes(key(b)));
-const base=best(Q[l]).slice(0,Math.ceil(n/2)),r=mix([...base,...best(extra(l)).slice(0,n-base.length)]);
+const r=best(Q[l]).slice(0,n);
 store('gaf-vu-'+l,JSON.stringify([...seen,...r.map(key)].slice(-250)));return r}
 const BIBLE='https://www.jw.org/fr/biblioth%C3%A8que/bible/bible-d-etude/livres/';
 function link(ref){let book='';return ref.split(' ; ').map(part=>{
@@ -209,7 +112,7 @@ function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel()
 function party(){for(let i=0;i<30;i++){const d=document.createElement('span');d.className='fall';d.textContent=['🎉','⭐','🌈','🎈'][i%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 const sound=()=>`<button onclick="mute=!mute;this.textContent=mute?'🔇 Son coupé':'🔊 Son activé'">${mute?'🔇 Son coupé':'🔊 Son activé'}</button>`;
 
-function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 4</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
+function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 5</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
 <div class="card"><h2>Rejoindre une partie</h2>
 <input id="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" value="${esc(new URLSearchParams(location.search).get('salle')||'')}">
 <input id="nom" maxlength="12" placeholder="Ton prénom"><br>
@@ -219,40 +122,43 @@ function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=
 <label><input type="checkbox" id="help"> Un adulte m’aide (mode 3–5 ans)</label><br>
 <button class="go" onclick="join()">Rejoindre</button> <button onclick="solo()">Jouer sur cet écran</button></div>
 <div class="card"><h2>Espace parent</h2>
+<input id="mail" type="email" placeholder="E-mail du parent" autocomplete="username"><input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password"><br>
 <select id="sec">${[10,20,30,60].map(n=>`<option value="${n}" ${n==20?'selected':''}>${n} secondes</option>`).join('')}</select>
 <select id="nb"><option value="8">8 questions</option><option value="12" selected>12 questions</option><option value="19">19 questions</option></select>
 <select id="teams"><option value="">Chacun pour soi</option><option value="1">En équipes</option></select><br>
 <button class="go" onclick="create()">Créer la salle</button></div>${sound()}`}
 
-let sb,retry,deck;
-function connect(ready){
-if(!SUPABASE_URL||!SUPABASE_ANON_KEY||!window.supabase){alert('Multijoueur indisponible : ajoutez l’URL et la clé Supabase dans index.html.');return}
-sb=sb||supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);ch=sb.channel('quiz-'+code);
-ch.on('broadcast',{event:'hello'},({payload:p})=>host&&hello(p))
-.on('broadcast',{event:'answer'},({payload:p})=>host&&answer(p))
-.on('broadcast',{event:'leave'},({payload:p})=>{if(host&&S.phase=='lobby'){S.players=S.players.filter(x=>x.id!=p.id);sync();view()}})
-.on('broadcast',{event:'state'},({payload:p})=>{if(!host&&me){S=p;view()}})
-.subscribe(s=>{if(s=='SUBSCRIBED')ready()})}
-const send=(event,payload)=>ch&&ch.send({type:'broadcast',event,payload});
-async function leave(){clearInterval(retry);if(ch){await send('leave',{id:myId});await sb.removeChannel(ch)}ch=null;S=me=null;shown='';myPick=null;home()}
-const form=()=>({id:myId,n:$('#nom').value.trim(),a:$('#av').value,l:$('#lv').value,t:+$('#tm').value,help:$('#help').checked});
-async function join(){code=$('#code').value.trim();const f=form();if(!/^\d{6}$/.test(code)||!f.n)return alert('Entre le code à 6 chiffres et ton prénom.');
-clearInterval(retry);if(ch)await sb.removeChannel(ch);me=f;last0=f;S=null;shown='';myPick=null;beep([523,659],1);say('Bonjour '+f.n);
-connect(()=>{app.innerHTML='<div class="card"><h2>En attente du parent…</h2><p>Si rien ne se passe, vérifie le code.</p><button onclick="leave()">← Modifier</button></div>';send('hello',me);
-clearInterval(retry);retry=setInterval(()=>(!S||!S.players.some(p=>p.id==myId&&p.l==me.l&&p.n==me.n&&p.a==me.a&&p.t==me.t))&&send('hello',me),3000)})}
+let sb,retry,deck,room=null,tick=0;
+const sync=()=>{},CFG=window.CONFIG||{};
+function client(){if(!CFG.url||!CFG.key||!window.supabase){alert('Multijoueur indisponible : config.js est absent.');return false}sb=sb||supabase.createClient(CFG.url,CFG.key);return true}
+async function rpc(f,a){const{data,error}=await sb.rpc(f,a);if(error)throw error;return data}
+const act=(f,a)=>rpc(f,{p_room:room,...a}).then(refresh).catch(e=>console.error(e));
+async function openRoom(id){room=id;store('gaf-room',id);await sb.realtime.setAuth();
+ch=sb.channel('room:'+id,{config:{private:true}});ch.on('broadcast',{event:'v'},refresh).subscribe(x=>x=='SUBSCRIBED'&&refresh());retry=setInterval(refresh,3000);await refresh()}
+function stop(){clearInterval(retry);if(ch)sb.removeChannel(ch);ch=null;room=null;store('gaf-room','')}
+async function refresh(){const id=room;if(!id)return;const st=$('header span');let d;
+try{d=await rpc('get_state',{p_room:id})}catch(e){if(e.code=='P0001'){stop();S=null;shown='';home()}else st.textContent='Reconnexion…';return}
+st.textContent='Gratuit · En français';if(id!==room||(S&&d.v<=S.v))return;
+host=d.host;local=false;code=d.code;if(!host){myId=d.me;me={...d.players.find(p=>p.id==d.me),help:last0&&last0.help}}S=d;deadline=Date.now()+d.left;view();if(d.phase=='end')stop()}
+document.addEventListener('visibilitychange',()=>!document.hidden&&refresh());
+async function leave(){if(room)await act('leave_room');stop();S=me=null;shown='';myPick=null;home()}
+const form=()=>({id:myId,n:$('#nom').value.trim().slice(0,12),a:$('#av').value,l:$('#lv').value,t:+$('#tm').value,help:$('#help').checked});
+async function join(){const c=$('#code').value.trim(),f=form();if(!/^\d{6}$/.test(c)||!f.n)return alert('Entre le code à 6 chiffres et ton prénom.');if(!client())return;
+last0=f;code=c;beep([523,659],1);say('Bonjour '+f.n);
+if(!(await sb.auth.getSession()).data.session){const{error}=await sb.auth.signInAnonymously();if(error)return alert('Connexion impossible.')}
+stop();S=null;shown='';host=local=false;
+try{const id=await rpc('join_room',{p_code:c,p_nick:f.n,p_avatar:f.a,p_age:f.l,p_team:f.t});if(!id)return alert('Code inconnu, expiré, ou trop d’essais.');await openRoom(id)}catch(e){alert(e.message)}}
+async function create(){const a={p_total:+$('#nb').value,p_seconds:+$('#sec').value,p_teams:!!$('#teams').value},email=$('#mail').value.trim(),password=$('#pass').value;if(!client())return;beep([523]);
+if(email){const{error}=await sb.auth.signInWithPassword({email,password});if(error)return alert('E-mail ou mot de passe refusé.')}
+stop();S=null;shown='';try{await openRoom(await rpc('create_room',a))}catch(e){alert('Création impossible : connectez-vous avec le compte parent.')}}
 function fresh(teams,sec){const n=+$('#nb').value;deck={};Object.keys(LV).forEach(l=>deck[l]=draw(l,n));S={n,phase:'lobby',r:0,sec,teams,players:[],ans:{}}}
-function create(){const sec=+$('#sec').value,teams=!!$('#teams').value;code=String(Math.floor(100000+Math.random()*900000));beep([523]);
-connect(()=>{host=true;fresh(teams,sec);view();setInterval(sync,3000)})}
 function solo(){me={...form(),n:$('#nom').value.trim()||'Joueur'};last0=me;host=local=true;fresh(false,+$('#sec').value);S.players=[{...me,s:0}];next()}
-function sync(){if(host&&!local)send('state',{...S,left:Math.max(0,deadline-Date.now())})}
-function hello(p){if(!p||!Q[p.l]||!AV.includes(p.a))return;const u={n:String(p.n).slice(0,12),a:p.a,l:p.l,t:p.t?1:0},x=S.players.find(x=>x.id==p.id);
-if(x){if(x.l!=u.l)delete S.ans[p.id];Object.assign(x,u)}else if(S.players.length<20){S.players.push({id:p.id,...u,s:0});beep([660],1)}sync();view()}
 function answer({id,r,c}){const p=S.players.find(x=>x.id==id);if(!p||S.phase!='q'||r!=S.r||![0,1,2].includes(c))return;
 if(p.l!='bebe'&&Date.now()>deadline+1500)return;S.ans[id]={c,ms:Math.max(0,deadline-Date.now())};sync();view()}
-function next(){if(S.phase!='lobby')S.r++;if(S.r>=S.n){S.phase='end'}else{S.phase='q';S.ans={};myPick=null;S.m=Math.floor(Math.random()*MIME.length);S.cur={};Object.keys(LV).forEach(l=>S.cur[l]=deck[l][S.r]);deadline=Date.now()+S.sec*1000}sync();view()}
-function reveal(){if(S.phase!='q')return;S.phase='reveal';S.players.forEach(p=>{const a=S.ans[p.id];if(!a)return;if(p.l=='bebe')p.s+=100;else if(a.c==S.cur[p.l][2])p.s+=100+Math.round(50*a.ms/(S.sec*1000))});sync();view()}
+function next(){if(!local)return act('start_round');if(S.phase!='lobby')S.r++;if(S.r>=S.n){S.phase='end'}else{S.phase='q';S.ans={};myPick=null;S.m=Math.floor(Math.random()*MIME.length);S.cur={};Object.keys(LV).forEach(l=>S.cur[l]=deck[l][S.r]);deadline=Date.now()+S.sec*1000}sync();view()}
+function reveal(){if(!local){if(Date.now()-tick<2000)return;tick=Date.now();return act('reveal_round')}if(S.phase!='q')return;S.phase='reveal';S.players.forEach(p=>{const a=S.ans[p.id];if(!a)return;if(p.l=='bebe')p.s+=100;else if(a.c==S.cur[p.l][2])p.s+=100+Math.round(50*a.ms/(S.sec*1000))});sync();view()}
 function mark(){document.querySelectorAll('.ans').forEach((b,i)=>b.classList.toggle('picked',i===myPick));const n=$('#note');if(n&&myPick!==null)n.textContent='Réponse enregistrée. Tu peux encore la changer.'}
-function pick(c){if(S.phase!='q'||(me.l!='bebe'&&Date.now()>deadline))return;myPick=c;mark();beep([440],me.l=='bebe');const m={id:myId,r:S.r,c};local?answer(m):send('answer',m)}
+function pick(c){if(S.phase!='q'||(me.l!='bebe'&&Date.now()>deadline))return;myPick=c;mark();beep([440],me.l=='bebe');const m={id:myId,r:S.r,c};local?answer(m):act('submit_answer',{p_choice:c})}
 
 function board(){const kids=S.players.filter(p=>p.l=='bebe'),big=S.players.filter(p=>p.l!='bebe').sort((a,b)=>b.s-a.s);
 let h=big.map((p,i)=>`<p>${['🥇','🥈','🥉'][i]||'👏'} ${p.a} ${esc(p.n)} : ${p.s} points</p>`).join('');
@@ -286,4 +192,5 @@ el.textContent=baby?'Prends ton temps 🐢':s>0?'⏱️ '+s:'⏱️ Temps écoul
 if(!baby&&s!=last&&s>0&&s<=5)beep([880],1);last=s;
 if(host&&S.phase=='q'&&!baby&&s<=-1&&!S.players.some(p=>p.l=='bebe'&&!(p.id in S.ans)))reveal()},250);
 home();
+if(store('gaf-room')&&client())openRoom(store('gaf-room')).catch(stop);
 </script></body></html>

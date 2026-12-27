@@ -55,8 +55,8 @@ button,input,select{font:inherit}button{border:0;border-radius:14px;padding:13px
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* CONFIGURATION : renseigner l'URL et la clé anon de votre projet Supabase. */
-const SUPABASE_URL = "https://monmgktqmscadiucmyey.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_dZdX_5lj7zO4aeodMGn0Ww_CvrirFnc";
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
 const ready = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("VOTRE_") && !SUPABASE_ANON_KEY.includes("VOTRE_");
 const db = ready ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 
