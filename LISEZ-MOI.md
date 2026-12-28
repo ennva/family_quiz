@@ -8,3 +8,7 @@
 # Mise à jour V6 (depuis la V5)
 1. SQL Editor : exécuter une seule fois `supabase/003_v6.sql` (ne pas relancer 001 ni 002).
 2. Envoyer sur GitHub : `index.html`, le dossier `sons/` et `.github/workflows/deploy.yml`.
+
+# Mise à jour V7 (depuis la V6)
+1. SQL Editor : exécuter une seule fois `prive/004_v7.sql` (contient les réponses : ne pas publier).
+2. Envoyer le nouvel `index.html` sur GitHub.

@@ -90,7 +90,7 @@ const mk=(q,ok,pool,ref)=>{const c=mix([ok,...mix([...new Set(pool)].filter(x=>x
 const BOOKS='Genèse,Exode,Lévitique,Nombres,Deutéronome,Josué,Juges,Ruth,1 Samuel,2 Samuel,1 Rois,2 Rois,1 Chroniques,2 Chroniques,Esdras,Néhémie,Esther,Job,Psaumes,Proverbes,Ecclésiaste,Chant de Salomon,Isaïe,Jérémie,Lamentations,Ézékiel,Daniel,Osée,Joël,Amos,Abdias,Jonas,Michée,Nahum,Habacuc,Sophonie,Aggée,Zacharie,Malachie,Matthieu,Marc,Luc,Jean,Actes,Romains,1 Corinthiens,2 Corinthiens,Galates,Éphésiens,Philippiens,Colossiens,1 Thessaloniciens,2 Thessaloniciens,1 Timothée,2 Timothée,Tite,Philémon,Hébreux,Jacques,1 Pierre,2 Pierre,1 Jean,2 Jean,3 Jean,Jude,Révélation'.split(',');
 const SONS={meuh:'vache','bêê':'mouton',ouaf:'chien',miaou:'chat','coâ':'grenouille',groin:'cochon','cot cot':'poule'},audio=new Audio();
 const soundOf=q=>SONS[(q[0].match(/« (.+) »/)||[])[1]],title=q=>soundOf(q)?'Qui fait ce bruit ?':q[0];
-function ask(q,short){const f=soundOf(q);if(!f)return say(short?q[0]:q[0]+'. '+q[1].join(', '));if(mute)return;audio.src='sons/'+f+'.mp3';audio.play().catch(()=>say(q[0]))}
+function ask(q,short){if(q[3]=='Anglais'&&q[0].startsWith('Trouve'))return say(q[0].split('«')[1].split('»')[0],'en-GB');const f=soundOf(q);if(!f)return say(short?q[0]:q[0]+'. '+q[1].join(', '));if(mute)return;audio.src='sons/'+f+'.mp3';audio.play().catch(()=>say(q[0]))}
 function themeOf(r){if(r=='Jeu des sons')return'animaux';const i=[...BOOKS,'Psaume'].findIndex(b=>r.startsWith(b+' '));if(i<0||r.includes('ordre des'))return'jeux';return i==0?'genese':i<8?'moise':i<39||i==66?'rois':'jesus'}
 function draw(l,n){let seen=[];try{seen=JSON.parse(store('gaf-vu-'+l))||[]}catch(e){}
 const key=q=>q[0]+q[1][q[2]],best=a=>mix(a).sort((a,b)=>seen.includes(key(a))-seen.includes(key(b)));
@@ -112,11 +112,11 @@ let myId=store('gaf-id')||store('gaf-id',Math.random().toString(36).slice(2))||M
 let host=false,local=false,code='',ch,me,S,shown='',mute=false,ac,deadline=0,myPick=null,heard=false,last0=null;
 
 function beep(notes,soft){if(mute)return;ac=ac||new AudioContext();ac.resume();notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.14;o.type=soft?'sine':'triangle';o.frequency.value=f;g.gain.setValueAtTime(soft?.08:.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}
-function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}/gu,''));u.lang='fr-FR';u.rate=.85;speechSynthesis.speak(u)}
+function say(t,lang='fr-FR'){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\p{Extended_Pictographic}/gu,''));u.lang=lang;u.rate=.85;speechSynthesis.speak(u)}
 function party(){for(let i=0;i<30;i++){const d=document.createElement('span');d.className='fall';d.textContent=['🎉','⭐','🌈','🎈'][i%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 const sound=()=>`<button onclick="mute=!mute;this.textContent=mute?'🔇 Son coupé':'🔊 Son activé'">${mute?'🔇 Son coupé':'🔊 Son activé'}</button>`;
 
-function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 6</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
+function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 7</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
 <div class="card"><h2>Rejoindre une partie</h2>
 <input id="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" value="${esc(new URLSearchParams(location.search).get('salle')||'')}">
 <input id="nom" maxlength="12" placeholder="Ton prénom"><br>
@@ -130,7 +130,7 @@ function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=
 <select id="sec">${[10,20,30,60].map(n=>`<option value="${n}" ${n==20?'selected':''}>${n} secondes</option>`).join('')}</select>
 <select id="nb"><option value="8">8 questions</option><option value="12" selected>12 questions</option><option value="19">19 questions</option></select>
 <select id="teams"><option value="0">Chacun pour soi</option><option value="2">2 équipes</option><option value="3">3 équipes</option><option value="4">4 équipes</option></select>
-<select id="theme"><option value="tout">Tous les thèmes</option><option value="genese">Les débuts (Genèse)</option><option value="moise">Moïse, Josué, les juges</option><option value="rois">Rois et prophètes</option><option value="jesus">Jésus et les chrétiens</option><option value="animaux">Cris d’animaux (3–5 ans)</option><option value="jeux">Jeux et observation</option></select><br>
+<select id="theme"><option value="tout">Tous les thèmes</option><option value="genese">Les débuts (Genèse)</option><option value="moise">Moïse, Josué, les juges</option><option value="rois">Rois et prophètes</option><option value="jesus">Jésus et les chrétiens</option><option value="animaux">Cris d’animaux (3–5 ans)</option><option value="jeux">Jeux et observation</option><option value="culture">Culture générale</option><option value="logique">Logique</option><option value="lettres">Mots et lettres</option><option value="anglais">Anglais</option></select><br>
 <button class="go" onclick="create()">Créer la salle</button></div>${sound()}`}
 
 let sb,retry,deck,room=null,tick=0;
