@@ -17,7 +17,7 @@ button{cursor:pointer;background:#eaf1f5}button:disabled{opacity:.45}.go{backgro
 .fall{position:fixed;top:-40px;font-size:28px;animation:f 3s linear forwards;pointer-events:none}@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.fall{display:none}}
 </style></head><body><header>🌈 LA GRANDE AVENTURE EN FAMILLE <span>Gratuit · En français</span></header><main id="app"></main>
-<footer style="font-size:.8rem;padding:16px">Un jeu familial non officiel, inspiré des quiz en direct. Les références sont indiquées avec les réponses.</footer>
+<footer style="font-size:.8rem;padding:16px">Un jeu familial non officiel, inspiré des quiz en direct. Les références sont indiquées avec les réponses. <a href="sons/CREDITS.md">Crédits des sons</a>.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -84,13 +84,17 @@ expert:[
 ['Où Job vivait-il ?',['À Ur','À Jéricho','À Outs'],2,'Job 1:1 · janv. 2012'],
 ['Pourquoi Pharaon a-t-il élevé Joseph ?',['Il était très fort','L’esprit de Dieu le rendait sage','Il était de sa famille'],1,'Genèse 41:38-41 · nov. 2011']]};
 const MIME=['Mime un marteau qui construit !','Bats des ailes !','Dessine un arc-en-ciel avec le bras !','Rugis comme un lion !','Fais « bêêê » !','Nage comme un poisson !','Marche comme un chameau !','Fais un câlin et dis merci !','Saute comme une grenouille !','Chante ta chanson préférée !','Étire ton cou comme une girafe !','Montre deux doigts qui nagent !','Fais tomber une tour imaginaire !','Fais un gros câlin !','Montre ton plus beau bracelet imaginaire !','Envoie un bisou vers le ciel !','Berce un bébé dans tes bras !','Mets la main derrière l’oreille !','Joue de la harpe avec tes doigts !'];
-const AV=['🦁','🦒','🐼','🐘','🐵','🦓','🐰','🐻','🦜'],LV={bebe:'3–5 ans',enfant:'6–10 ans',expert:'11 ans et +'},TM=['🔴 Équipe rouge','🔵 Équipe bleue'];
+const AV=['🦁','🦒','🐼','🐘','🐵','🦓','🐰','🐻','🦜'],LV={bebe:'3–5 ans',enfant:'6–10 ans',expert:'11 ans et +'},TM=['🔴 Équipe rouge','🔵 Équipe bleue','🟢 Équipe verte','🟡 Équipe jaune'];
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const mk=(q,ok,pool,ref)=>{const c=mix([ok,...mix([...new Set(pool)].filter(x=>x!==ok)).slice(0,2)]);return[q,c,c.indexOf(ok),ref]};
 const BOOKS='Genèse,Exode,Lévitique,Nombres,Deutéronome,Josué,Juges,Ruth,1 Samuel,2 Samuel,1 Rois,2 Rois,1 Chroniques,2 Chroniques,Esdras,Néhémie,Esther,Job,Psaumes,Proverbes,Ecclésiaste,Chant de Salomon,Isaïe,Jérémie,Lamentations,Ézékiel,Daniel,Osée,Joël,Amos,Abdias,Jonas,Michée,Nahum,Habacuc,Sophonie,Aggée,Zacharie,Malachie,Matthieu,Marc,Luc,Jean,Actes,Romains,1 Corinthiens,2 Corinthiens,Galates,Éphésiens,Philippiens,Colossiens,1 Thessaloniciens,2 Thessaloniciens,1 Timothée,2 Timothée,Tite,Philémon,Hébreux,Jacques,1 Pierre,2 Pierre,1 Jean,2 Jean,3 Jean,Jude,Révélation'.split(',');
+const SONS={meuh:'vache','bêê':'mouton',ouaf:'chien',miaou:'chat','coâ':'grenouille',groin:'cochon','cot cot':'poule'},audio=new Audio();
+const soundOf=q=>SONS[(q[0].match(/« (.+) »/)||[])[1]],title=q=>soundOf(q)?'Qui fait ce bruit ?':q[0];
+function ask(q,short){const f=soundOf(q);if(!f)return say(short?q[0]:q[0]+'. '+q[1].join(', '));if(mute)return;audio.src='sons/'+f+'.mp3';audio.play().catch(()=>say(q[0]))}
+function themeOf(r){if(r=='Jeu des sons')return'animaux';const i=[...BOOKS,'Psaume'].findIndex(b=>r.startsWith(b+' '));if(i<0||r.includes('ordre des'))return'jeux';return i==0?'genese':i<8?'moise':i<39||i==66?'rois':'jesus'}
 function draw(l,n){let seen=[];try{seen=JSON.parse(store('gaf-vu-'+l))||[]}catch(e){}
 const key=q=>q[0]+q[1][q[2]],best=a=>mix(a).sort((a,b)=>seen.includes(key(a))-seen.includes(key(b)));
-const r=best(Q[l]).slice(0,n);
+const th=$('#theme').value,r=mix(best(Q[l]).sort((a,b)=>(themeOf(b[3])==th)-(themeOf(a[3])==th)).slice(0,n));
 store('gaf-vu-'+l,JSON.stringify([...seen,...r.map(key)].slice(-250)));return r}
 const BIBLE='https://www.jw.org/fr/biblioth%C3%A8que/bible/bible-d-etude/livres/';
 function link(ref){let book='';return ref.split(' ; ').map(part=>{
@@ -112,7 +116,7 @@ function say(t){if(mute||!window.speechSynthesis)return;speechSynthesis.cancel()
 function party(){for(let i=0;i<30;i++){const d=document.createElement('span');d.className='fall';d.textContent=['🎉','⭐','🌈','🎈'][i%4];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),4200)}}
 const sound=()=>`<button onclick="mute=!mute;this.textContent=mute?'🔇 Son coupé':'🔊 Son activé'">${mute?'🔇 Son coupé':'🔊 Son activé'}</button>`;
 
-function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 5</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
+function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=last0.n;$('#av').value=last0.a;$('#lv').value=last0.l;$('#tm').value=last0.t;$('#help').checked=last0.help}});app.innerHTML=`<div style="font-size:3.5rem">🎉🐘🦁🌈</div><h1>On joue en famille !</h1><p><b>Version 6</b></p><p>Un quiz joyeux pour les petits, les grands et les parents.</p>
 <div class="card"><h2>Rejoindre une partie</h2>
 <input id="code" inputmode="numeric" maxlength="6" placeholder="Code à 6 chiffres" value="${esc(new URLSearchParams(location.search).get('salle')||'')}">
 <input id="nom" maxlength="12" placeholder="Ton prénom"><br>
@@ -125,7 +129,8 @@ function home(){setTimeout(()=>{if(last0){$('#code').value=code;$('#nom').value=
 <input id="mail" type="email" placeholder="E-mail du parent" autocomplete="username"><input id="pass" type="password" placeholder="Mot de passe" autocomplete="current-password"><br>
 <select id="sec">${[10,20,30,60].map(n=>`<option value="${n}" ${n==20?'selected':''}>${n} secondes</option>`).join('')}</select>
 <select id="nb"><option value="8">8 questions</option><option value="12" selected>12 questions</option><option value="19">19 questions</option></select>
-<select id="teams"><option value="">Chacun pour soi</option><option value="1">En équipes</option></select><br>
+<select id="teams"><option value="0">Chacun pour soi</option><option value="2">2 équipes</option><option value="3">3 équipes</option><option value="4">4 équipes</option></select>
+<select id="theme"><option value="tout">Tous les thèmes</option><option value="genese">Les débuts (Genèse)</option><option value="moise">Moïse, Josué, les juges</option><option value="rois">Rois et prophètes</option><option value="jesus">Jésus et les chrétiens</option><option value="animaux">Cris d’animaux (3–5 ans)</option><option value="jeux">Jeux et observation</option></select><br>
 <button class="go" onclick="create()">Créer la salle</button></div>${sound()}`}
 
 let sb,retry,deck,room=null,tick=0;
@@ -153,7 +158,7 @@ last0=f;code=c;beep([523,659],1);say('Bonjour '+f.n);
 if(!(await sb.auth.getSession()).data.session){const{error}=await sb.auth.signInAnonymously();if(error)return alert(authError(error))}
 stop();S=null;shown='';host=local=false;
 try{const id=await rpc('join_room',{p_code:c,p_nick:f.n,p_avatar:f.a,p_age:f.l,p_team:f.t});if(!id)return alert('Code inconnu, expiré, ou trop d’essais.');await openRoom(id)}catch(e){alert(e.message)}}
-async function create(){const a={p_total:+$('#nb').value,p_seconds:+$('#sec').value,p_teams:!!$('#teams').value},email=$('#mail').value.trim(),password=$('#pass').value;if(!client())return;beep([523]);
+async function create(){const a={p_total:+$('#nb').value,p_seconds:+$('#sec').value,p_teams:+$('#teams').value,p_theme:$('#theme').value},email=$('#mail').value.trim(),password=$('#pass').value;if(!client())return;beep([523]);
 if(email){const{error}=await sb.auth.signInWithPassword({email,password});if(error)return alert('E-mail ou mot de passe refusé.')}
 stop();S=null;shown='';try{await openRoom(await rpc('create_room',a))}catch(e){alert('Création impossible : connectez-vous avec le compte parent.')}}
 function fresh(teams,sec){const n=+$('#nb').value;deck={};Object.keys(LV).forEach(l=>deck[l]=draw(l,n));S={n,phase:'lobby',r:0,sec,teams,players:[],ans:{}}}
@@ -168,25 +173,25 @@ function pick(c){if(S.phase!='q'||(me.l!='bebe'&&Date.now()>deadline))return;myP
 function board(){const kids=S.players.filter(p=>p.l=='bebe'),big=S.players.filter(p=>p.l!='bebe').sort((a,b)=>b.s-a.s);
 let h=big.map((p,i)=>`<p>${['🥇','🥈','🥉'][i]||'👏'} ${p.a} ${esc(p.n)} : ${p.s} points</p>`).join('');
 if(kids.length)h+='<h3>Nos petits champions</h3>'+kids.map(p=>`<p>${p.a} ${esc(p.n)} ${'⭐'.repeat(p.s/100)||'🌟'}</p>`).join('');
-if(S.teams)h+='<h3>Équipes (moyenne)</h3>'+TM.map((t,i)=>{const m=S.players.filter(p=>p.t==i);return`<p>${t} : ${m.length?Math.round(m.reduce((s,p)=>s+p.s,0)/m.length):0}</p>`}).join('');
+if(S.teams)h+='<h3>Équipes (moyenne)</h3>'+TM.slice(0,+S.teams).map((t,i)=>{const m=S.players.filter(p=>p.t==i);return`<p>${t} : ${m.length?Math.round(m.reduce((s,p)=>s+p.s,0)/m.length):0}</p>`}).join('');
 return`<div class="card">${h}</div>`}
 
 function view(){
 const boss=host&&!local,p=local?S.players[0]:S.players.find(x=>x.id==myId);if(!boss&&!p)return;
 const key=S.phase+S.r+(p?p.l:''),changed=key!=shown;shown=key;
 if(S.phase=='lobby'){const link=location.origin+location.pathname+'?salle='+code;
-app.innerHTML=boss?`<h1>Code de la salle<br>${code}</h1><p>${esc(link)}</p><div class="card">${S.players.map(x=>`<p>${x.a} ${esc(x.n)} (${LV[x.l]})</p>`).join('')||'En attente des joueurs…'}</div><button class="go" onclick="next()" ${S.players.length?'':'disabled'}>Lancer le quiz</button>${sound()}`:`<div class="card"><h1>${p.a}</h1><h2>Tu es dans la partie, ${esc(p.n)} !</h2><p>${LV[p.l]}</p><button onclick="leave()">← Modifier</button></div>${sound()}`;return}
+app.innerHTML=boss?`<h1>Code de la salle<br>${code}</h1><p>${esc(link)}</p><div class="card">${S.players.map(x=>`<p>${x.a} ${esc(x.n)} (${LV[x.l]}${S.teams?', '+TM[x.t]:''})</p>`).join('')||'En attente des joueurs…'}</div><button class="go" onclick="next()" ${S.players.length?'':'disabled'}>Lancer le quiz</button>${sound()}`:`<div class="card"><h1>${p.a}</h1><h2>Tu es dans la partie, ${esc(p.n)} !</h2><p>${LV[p.l]}${S.teams?' · '+TM[p.t]:''}</p><button onclick="leave()">← Modifier</button></div>${sound()}`;return}
 if(S.phase=='end'){if(changed){app.innerHTML=`<h1>🏆 Bravo à toute la famille !</h1>${board()}${boss||local?'<button class="go" onclick="location.reload()">Nouvelle partie</button>':''}`;party();beep([523,659,784,1047])}return}
 if(boss){const rev=S.phase=='reveal';
-app.innerHTML=`<h2>Question ${S.r+1} sur ${S.n}</h2><h1 id="t"></h1>${Object.keys(LV).filter(l=>S.players.some(x=>x.l==l)).map(l=>{const q=S.cur[l];return`<div class="card"><p>${LV[l]}</p><h3>${q[0]}</h3><p>${q[1].join(' &nbsp; / &nbsp; ')}</p>${rev?`<h3>✅ ${q[1][q[2]]}</h3><p>${link(q[3])}</p>${l=='bebe'?`<p>🎭 ${MIME[S.m]}</p>`:''}`:`<button onclick="say(S.cur.${l}[0])">🔊 Lire</button>`}</div>`}).join('')}
+app.innerHTML=`<h2>Question ${S.r+1} sur ${S.n}</h2><h1 id="t"></h1>${Object.keys(LV).filter(l=>S.players.some(x=>x.l==l)).map(l=>{const q=S.cur[l];return`<div class="card"><p>${LV[l]}</p><h3>${title(q)}</h3><p>${q[1].join(' &nbsp; / &nbsp; ')}</p>${rev?`<h3>✅ ${q[1][q[2]]}</h3><p>${link(q[3])}</p>${l=='bebe'?`<p>🎭 ${MIME[S.m]}</p>`:''}`:`<button onclick="ask(S.cur.${l},true)">🔊 Lire</button>`}</div>`}).join('')}
 <p>${Object.keys(S.ans).length} réponse(s) sur ${S.players.length}</p>${rev?board()+'<button class="go" onclick="next()">Continuer</button>':'<button class="go" onclick="reveal()">Montrer les réponses</button>'}${sound()}`;
 if(changed&&rev)beep([523,784]);return}
 if(!changed)return;
 const q=S.cur[p.l],baby=p.l=='bebe';
 if(S.phase=='q'){if(!local){myPick=p.id in S.ans?S.ans[p.id].c:null;deadline=Date.now()+S.left}
-app.innerHTML=`<h2 id="t"></h2>${baby&&me.help?'<p>Adulte : lisez la question et montrez chaque image.</p>':''}<h1>${q[0]}</h1><button onclick="say(S.cur.${p.l}[0]+'. '+S.cur.${p.l}[1].join(', '))">🔊 Écouter</button><div class="${baby?'baby':''}">${q[1].map((a,i)=>{const [e,...w]=a.split(' ');return`<button class="ans" onclick="pick(${i})">${baby?`<b>${e}</b>${w.join(' ')}`:a}</button>`}).join('')}</div>${sound()}`;
+app.innerHTML=`<h2 id="t"></h2>${baby&&me.help?'<p>Adulte : lisez la question et montrez chaque image.</p>':''}<h1>${title(q)}</h1><button onclick="ask(S.cur.${p.l})">🔊 Écouter</button><div class="${baby?'baby':''}">${q[1].map((a,i)=>{const [e,...w]=a.split(' ');return`<button class="ans" onclick="pick(${i})">${baby?`<b>${e}</b>${w.join(' ')}`:a}</button>`}).join('')}</div>${sound()}`;
 app.insertAdjacentHTML('beforeend','<p id="note"></p>'+(local?'<button class="go" onclick="reveal()">Valider ✔</button>':''));mark();
-if(baby&&!me.help)say(q[0]+'. '+q[1].join(', '))}
+if(baby&&!me.help)ask(q)}
 else{const good=S.ans[p.id]?.c===q[2],t=baby?(good?'Bravo !':'Bien essayé !'):(good?'Bonne réponse !':'Presque ! On apprend ensemble.');
 app.innerHTML=`<div class="card"><h1>${good?'🎉':'🤗'} ${t}</h1><h2>${q[1][q[2]]}</h2><p>${link(q[3])}</p>${baby?`<h3>🎭 ${MIME[S.m]}</h3>`:''}<p>${baby?'⭐':p.s+' points'}</p></div>${local?'<button class="go" onclick="next()">Continuer</button>':''}`;
 if(baby){say(t+' '+MIME[S.m]);beep([523,659,784],1)}else beep(good?[659,988]:[330,294],!good);if(good)party()}}

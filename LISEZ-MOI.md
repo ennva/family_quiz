@@ -4,3 +4,7 @@
 3. Realtime > Settings : désactiver « Allow public access ».
 4. GitHub > Settings > Secrets and variables > Actions : `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`.
 5. GitHub > Settings > Pages > Source : « GitHub Actions ». Puis pousser les fichiers sur `main`.
+
+# Mise à jour V6 (depuis la V5)
+1. SQL Editor : exécuter une seule fois `supabase/003_v6.sql` (ne pas relancer 001 ni 002).
+2. Envoyer sur GitHub : `index.html`, le dossier `sons/` et `.github/workflows/deploy.yml`.
